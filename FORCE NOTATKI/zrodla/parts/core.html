@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="pl" data-screen="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulpit">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<title>Pulpit</title>
+<link rel="manifest" id="fn-manifest">
+<link rel="apple-touch-icon" id="fn-touch-icon">
+<style>
+:root{--accent:#E4AF0A;--ease:cubic-bezier(0.22,1,0.36,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;--sb:max(env(safe-area-inset-top),46px);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#000;color:#fff;font-family:var(--font);font-weight:400;letter-spacing:-0.3px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit;color:inherit}
+button{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;cursor:pointer;touch-action:manipulation}
+svg{display:block;overflow:visible}
+
+/* ---------- device frame ---------- */
+#fn-device{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#0b0d2a;isolation:isolate}
+html.fn-desktop body{background:radial-gradient(120% 90% at 50% 20%,#2b2d34 0%,#141518 55%,#08080a 100%)}
+html.fn-desktop #fn-device{left:50%;top:50%;width:393px;height:852px;margin:-426px 0 0 -196.5px;border-radius:55px;transform:scale(var(--fn-k,1));box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 0 10px #18181b,0 0 0 11px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.6),0 12px 30px rgba(0,0,0,.4)}
+
+/* ---------- home ---------- */
+#fn-homelayer{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%;will-change:transform}
+#fn-wall{position:absolute;left:0;top:0;width:100%;height:100%;background-color:#0b0d2a;background-image:linear-gradient(160deg,#1b2a6b 0%,#0b0d2a 45%,#3a1240 100%);background-size:cover;background-position:center;background-repeat:no-repeat}
+#fn-home{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;touch-action:none}
+#fn-pager{position:absolute;left:0;top:0;height:100%;will-change:transform;transform:translate3d(0,0,0);touch-action:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fn-page{position:absolute;top:0;height:100%}
+.fn-app{position:absolute;display:block;height:84px;touch-action:none}
+.fn-icon{position:absolute;left:50%;top:0;width:60px;height:60px;margin-left:-30px;border-radius:22.5%;overflow:hidden;background-color:#2c2c2e;background-size:100% 100%;background-repeat:no-repeat;background-position:center;box-shadow:inset 0 0.5px 0.5px rgba(255,255,255,0.4),0 4px 10px rgba(0,0,0,0.22)}
+.fn-icon.fn-noart{background-image:linear-gradient(180deg,#a1a1a8 0%,#6e6e76 100%)}
+.fn-icon::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:#000;opacity:0;transition:opacity .12s linear;pointer-events:none;z-index:3}
+.fn-pressed .fn-icon::after{opacity:.3}
+.fn-label{position:absolute;left:0;right:0;top:65px;height:16px;padding:0 1px;font-size:12px;line-height:16px;font-weight:400;letter-spacing:-0.08px;color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0.5px 1.5px rgba(0,0,0,.28),0 0 6px rgba(0,0,0,.14);pointer-events:none}
+.fn-widget-slot{position:absolute;pointer-events:none}
+.fn-widget-body{position:absolute;left:0;top:0;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.fn-widget-slot .fn-label{top:auto;bottom:0}
+.fn-wph{background:rgba(255,255,255,.16);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+html.fn-nowidgets .fn-widget-slot{display:none}
+.fn-cal{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;color:#000;text-align:center;letter-spacing:0}
+.fn-cal-wd{position:absolute;left:0;right:0;top:9.5%;text-align:center;font-size:10.5px;line-height:1;font-weight:600;color:#FF3B30;letter-spacing:0.2px}
+.fn-cal-day{position:absolute;left:0;right:0;top:27%;text-align:center;font-size:33px;line-height:1;font-weight:300;letter-spacing:-1.2px;color:#000;font-variant-numeric:lining-nums}
+.fn-hands{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2}
+.fn-badge{position:absolute;top:-7px;left:50%;margin-left:-41px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#FFD60A;color:#000;font-size:13px;line-height:22px;font-weight:700;text-align:center;letter-spacing:0;box-shadow:0 1px 4px rgba(0,0,0,.4),0 0 0 1.5px rgba(0,0,0,.25);display:none;z-index:4;pointer-events:none}
+.fn-badge.fn-dimmed{opacity:.55}
+html.fn-training .fn-badge{display:block}
+.fn-notif{position:absolute;top:-7px;right:50%;margin-right:-37px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FF3B30;color:#fff;font-size:12px;line-height:20px;font-weight:600;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums;z-index:4;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.fn-folder .fn-icon{background-color:rgba(255,255,255,0.22);background-image:none;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+.fn-folder-grid{position:absolute;left:7px;top:7px;right:7px;bottom:7px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3.5px;pointer-events:none}
+.fn-mini{border-radius:22.5%;background-color:rgba(255,255,255,.35);background-size:100% 100%;background-repeat:no-repeat;box-shadow:0 0.5px 1px rgba(0,0,0,.16)}
+#fn-dots{position:absolute;left:50%;height:22px;padding:0 8px;margin-left:-38px;width:76px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.13);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.18);touch-action:none}
+#fn-dots::before{content:"";position:absolute;left:-14px;right:-14px;top:-12px;bottom:-10px}
+#fn-dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:background-color .3s linear;pointer-events:none}
+#fn-dots i.fn-on{background:#fff}
+#fn-dock{position:absolute;left:12px;right:12px;height:92px;bottom:max(calc(env(safe-area-inset-bottom) - 20px),15px);border-radius:30px;background:rgba(255,255,255,0.22);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.28),inset 0 0 0 0.5px rgba(255,255,255,.08);touch-action:none}
+#fn-dock .fn-app{height:60px}
+#fn-dim{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;opacity:0;pointer-events:none;z-index:20;will-change:opacity}
+#fn-hud{position:absolute;left:50%;top:0;z-index:45;transform:translateX(-50%);display:none;align-items:center;gap:10px;height:28px;padding:0 13px;border-radius:14px;background:rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#FFD60A;font-size:13px;line-height:28px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 0.5px rgba(255,214,10,.35)}
+#fn-hud b{color:#fff;font-weight:700}
+html.fn-training #fn-hud{display:flex}
+
+/* ---------- status bar + home indicator ---------- */
+#fn-statusbar{position:absolute;left:0;right:0;top:0;height:var(--sb);z-index:90;color:#fff;pointer-events:none;transition:color .35s linear}
+#fn-sb-in{position:absolute;left:0;right:0;top:0;bottom:0;transition:opacity .2s linear}
+#fn-sb-time{position:absolute;left:0;top:0;bottom:0;width:32%;display:flex;align-items:center;justify-content:center;padding-left:6px;font-size:15px;font-weight:600;letter-spacing:-0.2px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+#fn-sb-right{position:absolute;right:0;top:0;bottom:0;width:32%;display:flex;align-items:center;justify-content:center;gap:5px;padding-right:4px}
+#fn-sb-right svg{fill:currentColor}
+#fn-sb-hot{position:absolute;left:0;top:0;width:32%;height:var(--sb);z-index:95;pointer-events:auto;touch-action:manipulation}
+#fn-homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;z-index:90;pointer-events:none;transition:background-color .35s linear}
+html.fn-sb-dark #fn-statusbar{color:#000}
+html.fn-sb-dark #fn-homebar{background:#000}
+html.fn-nosys #fn-sb-in,html.fn-nosys #fn-homebar{visibility:hidden}
+
+/* ---------- notes ---------- */
+#fn-notes{position:absolute;left:0;top:0;width:100%;height:100%;z-index:30;background:#F2F2F7;color:#000;overflow:hidden;visibility:hidden;transform-origin:0 0;will-change:transform,opacity;letter-spacing:-0.41px}
+#fn-notes.fn-shown{visibility:visible}
+#fn-notes-art{position:absolute;left:0;top:0;width:100%;height:100%;z-index:10;opacity:0;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;background-color:#F2F2F7;will-change:opacity}
+.fn-view{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#fn-nlist{background:#F2F2F7;z-index:1}
+#fn-note{background:#fff;z-index:2;visibility:hidden;box-shadow:-8px 0 24px rgba(0,0,0,.10)}
+#fn-note.fn-on{visibility:visible}
+#fn-nlist-shade{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;opacity:0;pointer-events:none;z-index:9}
+.fn-scroll{position:absolute;left:0;top:0;width:100%;height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#fn-nlist-scroll{padding:calc(var(--sb) + 44px) 0 calc(max(var(--sab),21px) + 49px + 26px)}
+#fn-notes-scroll{padding:calc(var(--sb) + 44px) 0 calc(max(var(--sab),21px) + 49px + 28px)}
+.fn-nlist-title{font-size:34px;line-height:41px;font-weight:700;letter-spacing:0.37px;margin:2px 20px 8px;color:#000}
+.fn-search{display:flex;align-items:center;height:36px;margin:0 16px 4px;padding:0 8px;border-radius:10px;background:rgba(118,118,128,.12);color:#8E8E93;font-size:17px;letter-spacing:-0.41px}
+.fn-search svg{flex:0 0 auto;display:block}
+.fn-search span{flex:1 1 auto;margin-left:6px}
+.fn-nsec-h{font-size:20px;line-height:25px;font-weight:700;color:#8A8A8E;letter-spacing:0.38px;margin:22px 20px 8px}
+.fn-ncard{margin:0 16px;background:#fff;border-radius:10px;overflow:hidden}
+.fn-nrow{position:relative;display:block;padding:11px 16px 10px;transition:background-color .25s linear}
+.fn-nrow+.fn-nrow::before{content:"";position:absolute;left:16px;right:0;top:0;height:0.5px;background:rgba(60,60,67,.29)}
+.fn-nrow.fn-hl{opacity:1 !important;background:#D1D1D6;transition:none !important}
+.fn-nrow-title{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.43px;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fn-nrow-sub{font-size:15px;line-height:20px;letter-spacing:-0.24px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(60,60,67,.6)}
+.fn-nrow-date{color:rgba(60,60,67,.78);margin-right:7px;font-variant-numeric:tabular-nums}
+#fn-nlist-count{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;line-height:13px;color:#1c1c1e;letter-spacing:0.07px;white-space:nowrap;pointer-events:none}
+.fn-navtitle{position:absolute;left:50%;bottom:0;height:44px;line-height:44px;transform:translateX(-50%);font-size:17px;font-weight:600;letter-spacing:-0.43px;color:#000;opacity:0;transition:opacity .18s linear;pointer-events:none;white-space:nowrap}
+#fn-nlist.fn-scrolled .fn-navtitle{opacity:1}
+#fn-notes-date{text-align:center;font-size:13px;line-height:18px;color:#8E8E93;letter-spacing:-0.08px;margin:4px 20px 12px;font-variant-numeric:tabular-nums}
+#fn-notes-title{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.6px;color:#000;margin:0 20px 10px;overflow-wrap:anywhere}
+#fn-notes-list,.fn-olist{list-style:none;margin:0 0 0 20px;padding:0}
+.fn-check{list-style:none;margin:2px 0 0 20px;padding:0}
+.fn-check-item{display:flex;align-items:center;min-height:44px;padding:5px 20px 5px 0}
+.fn-check-circle{flex:0 0 auto;width:23px;height:23px;margin-right:12px;border-radius:50%;border:1.5px solid #C7C7CC;display:flex;align-items:center;justify-content:center;transition:background-color .15s linear,border-color .15s linear}
+.fn-check-circle svg{width:13px;height:13px;opacity:0;transition:opacity .15s linear}
+.fn-check-item.is-checked .fn-check-circle{background:var(--accent);border-color:var(--accent)}
+.fn-check-item.is-checked .fn-check-circle svg{opacity:1}
+.fn-check-txt{font-size:17px;line-height:22px;color:#000;overflow-wrap:anywhere}
+.fn-check-item.fn-hl{opacity:1 !important}
+.fn-line{font-size:17px;line-height:25px;color:#000;margin:0 20px;min-height:25px;overflow-wrap:anywhere}
+.fn-row{display:flex;align-items:baseline;padding:10px 20px 10px 0;border-bottom:0.5px solid #f2f2f7;min-height:43px}
+.fn-num{flex:0 0 auto;width:38px;margin-right:9px;text-align:right;font-size:17px;line-height:22px;color:#8E8E93;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-0.2px}
+.fn-txt{flex:1 1 auto;min-width:0;font-size:17px;line-height:22px;color:#000;overflow-wrap:anywhere}
+.fn-nav{position:absolute;left:0;right:0;top:0;height:calc(var(--sb) + 44px);z-index:5}
+.fn-navbg{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(249,249,249,.8);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0.5px 0 rgba(0,0,0,.2);opacity:0;transition:opacity .18s linear}
+#fn-nlist .fn-navbg{background:rgba(242,242,247,.84)}
+.fn-scrolled .fn-navbg{opacity:1}
+.fn-navrow{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;padding:0 6px 0 7px}
+.fn-back{position:relative;z-index:1;display:flex;align-items:center;height:44px;padding:0 8px 0 2px;color:var(--accent);font-size:17px;letter-spacing:-0.43px;transition:opacity .12s linear}
+.fn-back svg{width:13px;height:21px;margin-right:6px}
+.fn-navr{margin-left:auto;display:flex;align-items:center}
+.fn-navbtn{height:44px;min-width:40px;display:flex;align-items:center;justify-content:center;color:var(--accent);transition:opacity .12s linear}
+.fn-navbtn svg{width:22px;height:24px}
+#fn-notes-done{padding:0 9px 0 10px;font-size:17px;font-weight:600;letter-spacing:-0.43px;color:var(--accent)}
+.fn-hl{opacity:.3 !important;transition:none !important}
+.fn-bar{position:absolute;left:0;right:0;bottom:0;z-index:5;height:calc(49px + max(var(--sab),21px));padding:0 14px max(var(--sab),21px);display:flex;align-items:center;justify-content:space-between;background:rgba(249,249,249,.84);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 -0.5px 0 rgba(0,0,0,.2)}
+.fn-tb{width:46px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--accent);transition:opacity .12s linear}
+.fn-tb svg{width:25px;height:25px}
+#fn-notes.fn-dark,#fn-notes.fn-dark #fn-nlist,#fn-notes.fn-dark #fn-note{background:#000;color:#fff}
+#fn-notes.fn-dark #fn-notes-art{background-color:#000}
+#fn-notes.fn-dark #fn-notes-title,#fn-notes.fn-dark .fn-txt,#fn-notes.fn-dark .fn-nlist-title,#fn-notes.fn-dark .fn-nrow-title,#fn-notes.fn-dark .fn-navtitle,#fn-notes.fn-dark .fn-check-txt,#fn-notes.fn-dark .fn-line,#fn-notes.fn-dark #fn-nlist-count{color:#fff}
+#fn-notes.fn-dark .fn-row{border-bottom-color:#1f1f21}
+#fn-notes.fn-dark .fn-num{color:#8D8D93}
+#fn-notes.fn-dark .fn-ncard{background:#1C1C1E}
+#fn-notes.fn-dark .fn-nrow+.fn-nrow::before{background:rgba(84,84,88,.6)}
+#fn-notes.fn-dark .fn-nrow.fn-hl{background:#3A3A3C}
+#fn-notes.fn-dark .fn-nrow-sub{color:rgba(235,235,245,.6)}
+#fn-notes.fn-dark .fn-nrow-date{color:rgba(235,235,245,.85)}
+#fn-notes.fn-dark .fn-search{background:rgba(118,118,128,.24)}
+#fn-notes.fn-dark .fn-check-circle{border-color:#48484A}
+#fn-notes.fn-dark .fn-navbg{background:rgba(24,24,24,.8);box-shadow:0 0.5px 0 rgba(255,255,255,.14)}
+#fn-notes.fn-dark .fn-bar{background:rgba(24,24,24,.82);box-shadow:0 -0.5px 0 rgba(255,255,255,.14)}
+#fn-notes.fn-dark #fn-note{box-shadow:-8px 0 24px rgba(0,0,0,.5)}
+
+/* ---------- secret menu ---------- */
+#fn-secret{position:absolute;left:0;top:0;width:100%;height:100%;z-index:80;background:#F2F2F7;color:#000;letter-spacing:-0.41px;transform:translate3d(0,100%,0);visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s;will-change:transform}
+html[data-secret="open"] #fn-secret{transform:translate3d(0,0,0);visibility:visible;transition:transform .5s var(--ease),visibility 0s linear 0s}
+#fn-secret-scroll{position:absolute;left:0;top:0;width:100%;height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:calc(var(--sb) + 44px) 0 calc(var(--sab) + 44px)}
+#fn-secret-head{position:absolute;left:0;right:0;top:0;height:calc(var(--sb) + 44px);z-index:3}
+#fn-secret-headbg{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(242,242,247,.82);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0.5px 0 rgba(0,0,0,.2);opacity:0;transition:opacity .18s linear}
+#fn-secret-headrow{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:center}
+#fn-secret-small{font-size:17px;font-weight:600;opacity:0;transition:opacity .18s linear}
+#fn-secret.fn-scrolled #fn-secret-headbg,#fn-secret.fn-scrolled #fn-secret-small{opacity:1}
+#fn-secret-close{position:absolute;right:6px;top:0;height:44px;padding:0 10px;font-size:17px;font-weight:600;color:#007AFF}
+.fn-big{font-size:34px;line-height:41px;font-weight:700;letter-spacing:0.37px;margin:2px 20px 6px}
+.fn-intro{font-size:15px;line-height:20px;color:#6d6d72;margin:0 20px 4px;letter-spacing:-0.24px}
+.fn-sh{font-size:13px;line-height:18px;color:#6d6d72;text-transform:uppercase;letter-spacing:-0.08px;margin:24px 36px 7px}
+.fn-group{margin:0 16px;background:#fff;border-radius:10px;overflow:hidden}
+.fn-cell{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 16px;font-size:17px;line-height:22px;text-align:left;width:100%}
+.fn-cell+.fn-cell::before,.fn-cell+.fn-field::before,.fn-field+.fn-cell::before,.fn-field+.fn-field::before,.fn-walls+.fn-cell::before{content:"";position:absolute;left:16px;right:0;top:0;height:0.5px;background:rgba(60,60,67,.29)}
+.fn-cell .fn-ct{flex:1 1 auto;min-width:0}
+.fn-field{position:relative;display:block;padding:9px 16px 8px}
+.fn-cap{display:block;font-size:13px;line-height:17px;color:#6d6d72;letter-spacing:-0.08px;margin-bottom:2px}
+.fn-in{display:block;width:100%;border:0;outline:0;background:transparent;font-size:17px;line-height:24px;padding:2px 0;color:#000;-webkit-appearance:none;appearance:none;border-radius:0;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+.fn-in::placeholder{color:#c4c4c7}
+textarea.fn-in{min-height:220px;height:220px;resize:vertical;font-size:16px;line-height:22px;padding:10px 16px;white-space:pre;overflow:auto;overflow-wrap:normal}
+.fn-ta{padding:0}
+.fn-foot{font-size:13px;line-height:18px;color:#6d6d72;margin:7px 36px 0;letter-spacing:-0.08px}
+#fn-set-count{font-weight:600;color:#34C759}
+#fn-set-count.fn-warn{color:#FF3B30}
+.fn-preset{color:#000}
+.fn-preset .fn-act{color:#007AFF;font-size:17px;flex:0 0 auto}
+.fn-preset.fn-done .fn-act{color:#8E8E93}
+.fn-link{color:#007AFF}
+.fn-danger{color:#FF3B30}
+.fn-filecell{overflow:hidden}
+.fn-walls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px 14px 12px}
+.fn-wsw{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-size:11px;line-height:13px;letter-spacing:0;color:#3c3c43;text-align:center}
+.fn-wsw i{display:block;width:100%;height:86px;border-radius:10px;background-color:#0b0d2a;background-size:cover;background-position:center;box-shadow:0 0 0 0.5px rgba(0,0,0,.14);transition:box-shadow .2s linear}
+.fn-wsw.is-active i{box-shadow:0 0 0 2px #fff,0 0 0 4px #007AFF}
+.fn-wsw.is-active{color:#007AFF;font-weight:600}
+.fn-wsw span{display:block;min-height:26px;overflow-wrap:anywhere}
+#fn-set-wall{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.fn-switch{-webkit-appearance:none;appearance:none;position:relative;flex:0 0 auto;width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.16);border:0;outline:0;margin:0;cursor:pointer;transition:background-color .25s linear;font-size:16px}
+.fn-switch::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06),0 0 0 0.5px rgba(0,0,0,.04);transition:transform .28s var(--ease)}
+.fn-switch:checked{background:#34C759}
+.fn-switch:checked::after{transform:translateX(20px)}
+.fn-sel{-webkit-appearance:none;appearance:none;border:0;outline:0;background:transparent;font-size:17px;color:#8E8E93;text-align:right;text-align-last:right;padding:0 18px 0 6px;max-width:55%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16' viewBox='0 0 10 16'%3E%3Cpath d='M2 5.5l3-3 3 3M2 10.5l3 3 3-3' fill='none' stroke='%23A0A0A6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:9px 14px;user-select:text;-webkit-user-select:text}
+.fn-num-in{width:84px;flex:0 0 auto;text-align:right;color:#8E8E93}
+#fn-set-last{color:#8E8E93;text-align:right;font-variant-numeric:tabular-nums}
+.fn-help{padding:12px 16px 14px;font-size:15px;line-height:21px;color:#1c1c1e;letter-spacing:-0.24px}
+.fn-help p+p{margin-top:9px}
+.fn-help b{font-weight:600}
+.fn-ver{text-align:center;font-size:13px;color:#8E8E93;margin:22px 0 0}
+html.fn-desktop #fn-sb-hot,html.fn-desktop #fn-dots,html.fn-desktop .fn-app{cursor:default}
+@media (prefers-reduced-motion:reduce){#fn-secret{transition-duration:.01s}}
+/* containers must never scroll (programmatic scrollIntoView, iOS keyboard leftovers) */
+@supports (overflow:clip){#fn-device,#fn-homelayer,#fn-home,#fn-notes,.fn-view{overflow:clip}}
+</style>
+</head>
+<body>
+<div id="fn-device">
+  <div id="fn-homelayer">
+    <div id="fn-wall"></div>
+    <div id="fn-home">
+      <div id="fn-pager"></div>
+      <div id="fn-dots" aria-hidden="true"><i class="fn-on"></i><i></i><i></i></div>
+      <div id="fn-dock"></div>
+    </div>
+  </div>
+  <div id="fn-dim"></div>
+  <div id="fn-hud" aria-hidden="true"></div>
+
+  <div id="fn-notes" aria-hidden="true">
+   <div id="fn-nlist" class="fn-view">
+    <div id="fn-nlist-scroll" class="fn-scroll">
+      <div class="fn-nlist-title">Notatki</div>
+      <div class="fn-search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.8 10.8 3.9 3.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Szukaj</span><svg width="13" height="19" viewBox="0 0 13 19" aria-hidden="true"><rect x="3.6" y="0.9" width="5.8" height="10.6" rx="2.9" fill="currentColor"/><path d="M1.2 8.6a5.3 5.3 0 0 0 10.6 0M6.5 14v3.9M3.9 17.9h5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div id="fn-nlist-body"></div>
+    </div>
+    <div class="fn-nav" id="fn-nlist-nav">
+      <div class="fn-navbg"></div>
+      <div class="fn-navrow">
+        <button id="fn-nlist-back" class="fn-back" type="button"><svg viewBox="0 0 13 21" aria-hidden="true"><path d="M10.9 1.9 2.5 10.5l8.4 8.6" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foldery</span></button>
+        <span class="fn-navtitle">Notatki</span>
+        <div class="fn-navr">
+          <button class="fn-navbtn" type="button" aria-label="Więcej"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.3" cy="12" r="1.55" fill="currentColor"/><circle cx="12" cy="12" r="1.55" fill="currentColor"/><circle cx="16.7" cy="12" r="1.55" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="fn-nlist-bar" class="fn-bar">
+      <span class="fn-tb" aria-hidden="true"></span>
+      <span id="fn-nlist-count">5 notatek</span>
+      <button class="fn-tb" type="button" aria-label="Nowa notatka"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 4.4H6.6a3 3 0 0 0-3 3v12.1a3 3 0 0 0 3 3h12.1a3 3 0 0 0 3-3v-5.6"/><path d="M20.4 3.1a1.9 1.9 0 0 1 2.7 2.7l-9.3 9.3-3.6.9.9-3.6Z"/></g></svg></button>
+    </div>
+    <div id="fn-nlist-shade"></div>
+   </div>
+   <div id="fn-note" class="fn-view">
+    <div id="fn-notes-scroll" class="fn-scroll">
+      <div id="fn-notes-date"></div>
+      <div id="fn-notes-title"></div>
+      <div id="fn-note-body"></div>
+    </div>
+    <div class="fn-nav" id="fn-notes-nav">
+      <div class="fn-navbg"></div>
+      <div class="fn-navrow">
+        <button id="fn-note-back" class="fn-back" type="button"><svg viewBox="0 0 13 21" aria-hidden="true"><path d="M10.9 1.9 2.5 10.5l8.4 8.6" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Notatki</span></button>
+        <div class="fn-navr">
+          <button class="fn-navbtn" type="button" aria-label="Udostępnij"><svg viewBox="0 0 22 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 1.8v13.4M6.9 5.8 11 1.7l4.1 4.1"/><path d="M7.4 9.3H5.6a2.6 2.6 0 0 0-2.6 2.6v8.5a2.6 2.6 0 0 0 2.6 2.6h10.8a2.6 2.6 0 0 0 2.6-2.6v-8.5a2.6 2.6 0 0 0-2.6-2.6h-1.8"/></g></svg></button>
+          <button class="fn-navbtn" type="button" aria-label="Więcej"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.3" cy="12" r="1.55" fill="currentColor"/><circle cx="12" cy="12" r="1.55" fill="currentColor"/><circle cx="16.7" cy="12" r="1.55" fill="currentColor"/></svg></button>
+          <button id="fn-notes-done" type="button">Gotowe</button>
+        </div>
+      </div>
+    </div>
+    <div id="fn-notes-bar" class="fn-bar">
+      <button class="fn-tb" type="button" aria-label="Lista kontrolna"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.2" cy="7" r="4.3"/><path d="m4.3 7.1 1.4 1.4 2.4-2.8"/><path d="M13.6 7h10"/><circle cx="6.2" cy="19" r="4.3"/><path d="M13.6 19h10"/></g></svg></button>
+      <button class="fn-tb" type="button" aria-label="Aparat"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.6 7.6h3.1l1.6-2.5c.3-.5.8-.7 1.4-.7h4.6c.6 0 1.1.2 1.4.7l1.6 2.5h3.1c1.5 0 2.6 1.2 2.6 2.6v10c0 1.5-1.2 2.6-2.6 2.6H4.6c-1.5 0-2.6-1.2-2.6-2.6v-10c0-1.5 1.2-2.6 2.6-2.6Z"/><circle cx="13" cy="14.6" r="4.3"/></g></svg></button>
+      <button class="fn-tb" type="button" aria-label="Oznaczenia"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="11"/><path d="M9.4 22.8v-7.3L13 6.6l3.6 8.9v7.3"/><path d="M9.4 15.5h7.2"/></g><path d="M11.6 10.1 13 6.6l1.4 3.5Z" fill="currentColor"/></svg></button>
+      <button class="fn-tb" type="button" aria-label="Nowa notatka"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 4.4H6.6a3 3 0 0 0-3 3v12.1a3 3 0 0 0 3 3h12.1a3 3 0 0 0 3-3v-5.6"/><path d="M20.4 3.1a1.9 1.9 0 0 1 2.7 2.7l-9.3 9.3-3.6.9.9-3.6Z"/></g></svg></button>
+    </div>
+   </div>
+    <div id="fn-notes-art"></div>
+  </div>
+
+  <div id="fn-secret" aria-hidden="true">
+    <div id="fn-secret-scroll">
+      <div class="fn-big">Konfiguracja</div>
+      <p class="fn-intro">Ustawienia efektu. Zmiany zapisują się automatycznie na tym urządzeniu.</p>
+
+      <div class="fn-sh">Wymuszenie</div>
+      <div class="fn-group">
+        <label class="fn-field"><span class="fn-cap">Słowo / informacja do wymuszenia (Force)</span><input id="fn-set-force" class="fn-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="np. Paryż"></label>
+        <label class="fn-field"><span class="fn-cap">Tytuł notatki</span><input id="fn-set-title" class="fn-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="np. Miasta do odwiedzenia"></label>
+      </div>
+      <div class="fn-foot">Słowo stanie na pozycji wybranej przez widza i zniknie z pozostałych miejsc listy.</div>
+
+      <div class="fn-sh">Gotowe listy po 100 pozycji</div>
+      <div class="fn-group" id="fn-set-presets">
+        <button type="button" class="fn-cell fn-preset" data-preset="miasta"><span class="fn-ct">Miasta świata</span><span class="fn-act">Wczytaj</span></button>
+        <button type="button" class="fn-cell fn-preset" data-preset="filmy"><span class="fn-ct">Filmy i seriale</span><span class="fn-act">Wczytaj</span></button>
+        <button type="button" class="fn-cell fn-preset" data-preset="karty"><span class="fn-ct">Karty do gry</span><span class="fn-act">Wczytaj</span></button>
+        <button type="button" class="fn-cell fn-preset" data-preset="przedmioty"><span class="fn-ct">Przedmioty</span><span class="fn-act">Wczytaj</span></button>
+        <button type="button" class="fn-cell fn-preset" data-preset="zwierzeta"><span class="fn-ct">Zwierzęta</span><span class="fn-act">Wczytaj</span></button>
+      </div>
+      <div class="fn-foot">Jedno stuknięcie wczytuje listę do edytora poniżej.</div>
+
+      <div class="fn-sh">Lista - jedna pozycja w wierszu</div>
+      <div class="fn-group fn-ta"><textarea id="fn-set-list" class="fn-in" rows="10" wrap="off" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
+      <div class="fn-foot"><span id="fn-set-count">100 pozycji</span> <span id="fn-set-count-hint"></span></div>
+
+      <div class="fn-sh">Tapeta pulpitu</div>
+      <div class="fn-group">
+        <div class="fn-walls" id="fn-set-walls">
+          <button type="button" class="fn-wsw" data-wall="default"><i></i><span>Fale - domyślna</span></button>
+          <button type="button" class="fn-wsw" data-wall="navy"><i></i><span>Ciemny granat</span></button>
+          <button type="button" class="fn-wsw" data-wall="oled"><i></i><span>Czerń OLED</span></button>
+          <button type="button" class="fn-wsw" data-wall="aurora"><i></i><span>Zorza</span></button>
+          <button type="button" class="fn-wsw" data-wall="sunset"><i></i><span>Zachód słońca</span></button>
+        </div>
+        <label class="fn-cell fn-filecell"><span class="fn-ct fn-link">Własne zdjęcie lub zrzut ekranu z galerii</span><input id="fn-set-wall" type="file" accept="image/*"></label>
+        <button type="button" id="fn-set-wall-reset" class="fn-cell fn-danger">Przywróć domyślną tapetę</button>
+      </div>
+      <div class="fn-foot" id="fn-set-wall-info">Domyślna tapeta.</div>
+
+      <div class="fn-sh">Trening</div>
+      <div class="fn-group">
+        <label class="fn-cell"><span class="fn-ct">Tryb treningowy (pokaż numerki na ikonach)</span><input id="fn-set-training" class="fn-switch" type="checkbox"></label>
+      </div>
+      <div class="fn-foot">Żółte plakietki pokazują cyfrę każdej ikony na stronach 1 i 2, a okienko nad kropkami - odczytane cyfry i liczbę. Przed występem wyłącz.</div>
+
+      <div class="fn-sh">Wygląd i działanie</div>
+      <div class="fn-group">
+        <label class="fn-cell"><span class="fn-ct">Widżety na pulpicie</span><input id="fn-set-widgets" class="fn-switch" type="checkbox"></label>
+        <label class="fn-cell"><span class="fn-ct">Pasek stanu i wskaźnik</span><select id="fn-set-sysui" class="fn-sel"><option value="auto">Auto</option><option value="show">Pokaż</option><option value="hide">Ukryj</option></select></label>
+        <label class="fn-cell"><span class="fn-ct">Wibracja po odczycie cyfry</span><input id="fn-set-haptics" class="fn-switch" type="checkbox"></label>
+        <label class="fn-cell"><span class="fn-ct">Motyw notatki</span><select id="fn-set-theme" class="fn-sel"><option value="light">Jasny</option><option value="dark">Ciemny</option></select></label>
+        <label class="fn-cell"><span class="fn-ct">Godzina głównej notatki (wczoraj)</span><input id="fn-set-time" class="fn-in fn-num-in" type="time" step="60"></label>
+      </div>
+      <div class="fn-foot">Auto ukrywa sztuczny pasek stanu, gdy aplikacja działa z ekranu początkowego - system rysuje wtedy własny. Główna notatka ma zawsze wczorajszą datę z tą godziną.</div>
+
+      <div class="fn-sh">Ostatni odczyt</div>
+      <div class="fn-group"><div class="fn-cell"><span class="fn-ct">Cyfry i liczba</span><span id="fn-set-last">brak</span></div></div>
+
+      <div class="fn-sh">Pełny ekran</div>
+      <div class="fn-group"><button type="button" id="fn-set-fullscreen" class="fn-cell fn-link">Włącz pełny ekran</button></div>
+      <div class="fn-foot" id="fn-set-fs-info">Ukrywa paski przeglądarki, jeśli przeglądarka na to pozwala.</div>
+
+      <div class="fn-sh">Jak to działa</div>
+      <div class="fn-group fn-help">
+        <p><b>Liczba.</b> Widz podaje liczbę od 1 do 100. Na stronie 1 połóż palec na ikonie cyfry dziesiątek i przesuń w lewo. Na stronie 2 połóż palec na ikonie cyfry jedności i przesuń w lewo. Liczy się miejsce, w którym palec dotknął ekranu na początku ruchu.</p>
+        <p><b>Układ cyfr</b> na stronach 1 i 2: rzędy od góry 1 2 3 4, potem 5 6 7 8, potem 9 0 0 0. Widżet liczy się jak górny rząd, puste miejsce pod ikonami jak dolny. 0 i 0 daje 100, 0 i 7 daje 7, 4 i 2 daje 42.</p>
+        <p><b>Poprawka.</b> Przesunięcie w prawo na stronę 1 kasuje obie cyfry, a na stronę 2 - tylko drugą.</p>
+        <p><b>Finał.</b> Na stronie 3 widz sam stuka Notatki - otwiera się lista notatek. Twoja notatka (z tytułem z ustawień) jest w sekcji Ostatnie 30 dni. Po jej otwarciu na pozycji równej liczbie widza stoi słowo do wymuszenia - jedyny raz na całej liście. Pozostałe notatki też się otwierają. Foldery na liście notatek zeruje odczyt i wraca na stronę 1.</p>
+        <p><b>To menu</b> otworzysz na trzy sposoby: przytrzymaj Gotowe w notatce przez ponad sekundę, stuknij szybko trzy razy w godzinę na pasku stanu albo przytrzymaj kropki stron nad dokiem przez 1,5 sekundy.</p>
+        <p><b>Instalacja</b> w przeglądarce z przyciskiem Udostępnij: otwórz stronę, stuknij Udostępnij, wybierz Do ekranu początkowego i Dodaj. W przeglądarce z menu trzech kropek: wybierz Zainstaluj aplikację albo Dodaj do ekranu głównego. Uruchamiaj efekt z ikony Pulpit - działa wtedy na pełnym ekranie.</p>
+      </div>
+      <div class="fn-ver">Wersja 1.1.0</div>
+    </div>
+    <div id="fn-secret-head"><div id="fn-secret-headbg"></div><div id="fn-secret-headrow"><span id="fn-secret-small">Konfiguracja</span><button id="fn-secret-close" type="button">Gotowe</button></div></div>
+  </div>
+
+  <div id="fn-statusbar">
+    <div id="fn-sb-in">
+      <div id="fn-sb-time">00:00</div>
+      <div id="fn-sb-right">
+        <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7.6" width="3" height="4.4" rx="1"/><rect x="5" y="5.2" width="3" height="6.8" rx="1"/><rect x="10" y="2.7" width="3" height="9.3" rx="1"/><rect x="15" y="0.2" width="3" height="11.8" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.6 5.7 9.3a3.25 3.25 0 0 1 4.6 0Z"/><path d="M3.55 7.15a6.3 6.3 0 0 1 8.9 0M1.1 4.7a9.75 9.75 0 0 1 13.8 0" fill="none" stroke="currentColor" stroke-width="2.05"/></svg>
+        <svg id="fn-batt" width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x="0.6" y="0.6" width="23.3" height="11.8" rx="3.7" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="1.1"/><rect id="fn-batt-fill" x="2.2" y="2.2" width="16.1" height="8.6" rx="2.1"/><path d="M25 4.4c.9.3 1.4 1.1 1.4 2.1s-.5 1.8-1.4 2.1Z" fill-opacity=".42"/></svg>
+      </div>
+    </div>
+    <div id="fn-sb-hot"></div>
+  </div>
+  <div id="fn-homebar"></div>
+  <div id="fn-probe" style="position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"></div>
+</div>
+<script id="fn-assets">/*@@ASSETS@@*/</script>
+<script id="fn-core">
+(function () {
+  'use strict';
+  /* =====================================================================
+     1. Basics, assets, settings, buildList
+     ===================================================================== */
+  var VERSION = '1.1.0';
+  var win = window, doc = document, root = doc.documentElement;
+  var EASE = 'cubic-bezier(0.22,1,0.36,1)';
+  var ICONS = (win.FN_ICONS && typeof win.FN_ICONS === 'object') ? win.FN_ICONS : {};
+  var PRESETS = Array.isArray(win.FN_PRESETS) ? win.FN_PRESETS.filter(function (p) { return p && typeof p === 'object'; }) : [];
+  var WALL = (win.FN_WALLPAPER && typeof win.FN_WALLPAPER.svg === 'string') ? win.FN_WALLPAPER : null;
+  var WIDGETS = (win.FN_WIDGETS && typeof win.FN_WIDGETS.mount === 'function') ? win.FN_WIDGETS : null;
+  var SKEY = 'fn.settings.v1', WKEY = 'fn.wall.v1';
+  var LOAD_TIME = Date.now();
+
+  function $(id) { return doc.getElementById(id); }
+  function mk(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function svgURL(svg) { return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")'; }
+  function setText(e, s) { if (e && e.textContent !== s) e.textContent = s; }
+  function now() { return Date.now(); }
+
+  var PAGE_APPS = [
+    [['youtube', 'YouTube'], ['messenger', 'Messenger'], ['instagram', 'Instagram'], ['camera', 'Aparat'], ['spotify', 'Spotify'], ['maps', 'Mapy'],
+     ['calendar', 'Kalendarz'], ['settings', 'Ustawienia'], ['tiktok', 'TikTok'], ['browser', 'Przeglądarka'], ['whatsapp', 'WhatsApp'], ['wallet', 'Portfel']],
+    [['netflix', 'Netflix'], ['revolut', 'Revolut'], ['inpost', 'InPost'], ['health', 'Zdrowie'], ['files', 'Pliki'], ['allegro', 'Allegro'],
+     ['calculator', 'Kalkulator'], ['bolt', 'Bolt'], ['x', 'X'], ['telegram', 'Telegram'], ['folder-finanse', 'Finanse'], ['folder-podroze', 'Podróże']],
+    [['notes', 'Notatki'], ['voice', 'Dyktafon'], ['translate', 'Tłumacz'], ['shortcuts', 'Skróty'], ['folder-narzedzia', 'Narzędzia'], ['reminders', 'Przypomnienia']]
+  ];
+  var DOCK_APPS = [['phone', 'Telefon'], ['mail', 'Poczta'], ['dockMessages', 'Wiadomości'], ['dockMusic', 'Muzyka']];
+  var FOLDERS = {
+    'folder-finanse': ['finBank', 'finCard', 'finCoins', 'finChart', 'finPiggy', 'finReceipt', 'finPercent', 'finExchange', 'finSafe'],
+    'folder-podroze': ['trvPlane', 'trvTrain', 'trvHotel', 'trvSuitcase', 'trvPassport', 'trvPin', 'trvTicket', 'trvCar', 'trvGlobe'],
+    'folder-narzedzia': ['compass', 'measure', 'magnifier', 'scanner', 'radar', 'contacts', 'books', 'podcasts', 'home']
+  };
+  var NOTIF = { messenger: 3, settings: 1, whatsapp: 5, mail: 12 };
+  // Built-in gradient wallpapers (one tap in the secret menu). 'default' = the waves SVG, 'custom' = own photo.
+  var WALL_IDS = ['default', 'navy', 'oled', 'aurora', 'sunset', 'custom'];
+  var GRADS = {
+    navy: { color: '#060c22', image: 'radial-gradient(120% 65% at 18% 8%,rgba(46,84,186,.55) 0%,rgba(46,84,186,0) 62%),radial-gradient(95% 55% at 92% 88%,rgba(28,62,140,.5) 0%,rgba(28,62,140,0) 65%),radial-gradient(70% 40% at 70% 45%,rgba(64,96,190,.16) 0%,rgba(64,96,190,0) 70%),linear-gradient(172deg,#0d1a3f 0%,#08112c 48%,#040817 100%)' },
+    oled: { color: '#000000', image: 'radial-gradient(90% 45% at 50% 104%,rgba(58,62,92,.42) 0%,rgba(0,0,0,0) 70%),radial-gradient(60% 30% at 15% 0%,rgba(40,44,70,.22) 0%,rgba(0,0,0,0) 70%),linear-gradient(180deg,#000 0%,#000 100%)' },
+    aurora: { color: '#0a0628', image: 'radial-gradient(110% 55% at 12% 18%,rgba(108,72,255,.85) 0%,rgba(108,72,255,0) 62%),radial-gradient(85% 50% at 92% 32%,rgba(0,186,255,.62) 0%,rgba(0,186,255,0) 62%),radial-gradient(120% 60% at 45% 98%,rgba(186,46,230,.72) 0%,rgba(186,46,230,0) 66%),radial-gradient(70% 35% at 60% 62%,rgba(40,90,255,.35) 0%,rgba(40,90,255,0) 70%),linear-gradient(180deg,#0c0732 0%,#140b4a 52%,#08041d 100%)' },
+    sunset: { color: '#2a1050', image: 'radial-gradient(130% 55% at 50% 108%,rgba(255,186,80,.95) 0%,rgba(255,186,80,0) 58%),radial-gradient(95% 55% at 12% 72%,rgba(255,92,100,.8) 0%,rgba(255,92,100,0) 62%),radial-gradient(80% 45% at 92% 58%,rgba(255,128,64,.55) 0%,rgba(255,128,64,0) 64%),linear-gradient(180deg,#241046 0%,#5a2163 30%,#a8335f 58%,#e2584f 80%,#ff8f45 100%)' }
+  };
+  var WIDGET_DEF = [{ type: 'calendar', label: 'Kalendarz' }, { type: 'worldclock', label: 'Zegar światowy' }, null];
+  var PRESET_NAMES = { miasta: 'Miasta świata', filmy: 'Filmy i seriale', karty: 'Karty do gry', przedmioty: 'Przedmioty', zwierzeta: 'Zwierzęta' };
+
+  // ---- storage (every access guarded: private mode, disabled storage, quota) ----
+  function storeGet(k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { win.localStorage.setItem(k, v); return null; } catch (e) { return e || new Error('storage'); } }
+  function storeDel(k) { try { win.localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+  function normTime(v) {
+    var m = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(String(v == null ? '' : v).trim());
+    if (!m) return null;
+    var h = +m[1], mi = +m[2];
+    return (h <= 23 && mi <= 59) ? pad2(h) + ':' + pad2(mi) : null;
+  }
+  function hasCustomWall() { var c = storeGet(WKEY); return !!(c && c.indexOf('data:image/') === 0); }
+
+  function presetById(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+  function cleanItems(a) {
+    if (!Array.isArray(a)) return [];
+    var out = [];
+    for (var i = 0; i < a.length; i++) {
+      if (typeof a[i] !== 'string' && typeof a[i] !== 'number') continue;
+      var s = String(a[i]).trim();
+      if (s) out.push(s);
+    }
+    return out;
+  }
+  function defaults() {
+    var p = PRESETS[0] || null;
+    return {
+      items: p ? cleanItems(p.items) : [],
+      title: p && typeof p.title === 'string' ? p.title : 'Lista',
+      force: p && typeof p.force === 'string' ? p.force : '',
+      presetId: p && typeof p.id === 'string' ? p.id : 'miasta',
+      training: false, widgets: true, sysui: 'auto', haptics: true, theme: 'light', noteTime: '20:14', wall: 'default'
+    };
+  }
+  function sanitize(o) {
+    var d = defaults();
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return d;
+    var s = {};
+    s.items = Array.isArray(o.items) ? cleanItems(o.items) : d.items;
+    s.title = typeof o.title === 'string' ? o.title : d.title;
+    s.force = typeof o.force === 'string' ? o.force : d.force;
+    s.presetId = typeof o.presetId === 'string' ? o.presetId : d.presetId;
+    s.training = o.training === true;
+    s.widgets = o.widgets !== false;
+    s.sysui = (o.sysui === 'show' || o.sysui === 'hide') ? o.sysui : 'auto';
+    s.haptics = o.haptics !== false;
+    s.theme = o.theme === 'dark' ? 'dark' : 'light';
+    s.noteTime = normTime(o.noteTime) || d.noteTime;
+    s.wall = WALL_IDS.indexOf(o.wall) > -1 ? o.wall : (hasCustomWall() ? 'custom' : 'default');
+    return s;
+  }
+  function loadSettings() {
+    var raw = storeGet(SKEY), o = null;
+    if (raw) { try { o = JSON.parse(raw); } catch (e) { o = null; } }
+    return sanitize(o);
+  }
+  var S = loadSettings();
+  function saveSettings() { storeSet(SKEY, JSON.stringify(S)); }
+
+  // ---- runtime state ----
+  var st = { page: 0, d1: null, d2: null, number: null, screen: 'home', secretOpen: false, nview: null, note: null };
+  var lastCapture = null;
+  function recompute() { st.number = (st.d1 === null || st.d2 === null) ? null : ((st.d1 * 10 + st.d2) || 100); }
+
+  // ---- 5.10 buildList ----
+  function norm(s) { return String(s).trim().toLocaleLowerCase('pl-PL'); }
+  function fallbackSource(f) {
+    var nf = f ? norm(f) : null, src = [];
+    var p = PRESETS[0];
+    if (p) src = cleanItems(p.items).filter(function (s) { return !nf || norm(s) !== nf; });
+    if (!src.length) for (var i = 1; i <= 100; i++) src.push('Pozycja ' + i);
+    return src;
+  }
+  function buildList(items, force, n) {
+    var base = cleanItems(items);
+    var f = (force == null ? '' : String(force)).trim();
+    if (f) { var nf = norm(f); base = base.filter(function (s) { return norm(s) !== nf; }); }
+    var num = (n === null || n === undefined || n === '') ? null : Math.round(Number(n));
+    if (!(num >= 1 && num <= 100)) num = null;
+    var need = (f && num) ? 99 : 100;
+    if (base.length < need) {
+      var src = base.length ? base.slice() : fallbackSource(f);
+      for (var i = 0; base.length < need; i++) base.push(src[i % src.length]);
+    }
+    base = base.slice(0, need);
+    if (f && num) base.splice(num - 1, 0, f);
+    return base;
+  }
+
+  /* =====================================================================
+     2. Rendering: pages, dock, live icons, widgets, wallpaper
+     ===================================================================== */
+  var device = $('fn-device'), homeLayer = $('fn-homelayer'), home = $('fn-home'), pager = $('fn-pager');
+  var dock = $('fn-dock'), dotsEl = $('fn-dots'), wallEl = $('fn-wall'), hud = $('fn-hud');
+  var notesEl = $('fn-notes'), notesScroll = $('fn-notes-scroll'), notesArt = $('fn-notes-art'), dimEl = $('fn-dim');
+  var secretEl = $('fn-secret'), secretScroll = $('fn-secret-scroll');
+  var pageEls = [], appEls = [[], [], []], dockEls = [], widgetSlots = [];
+  var calIcons = [], clockHands = [];
+
+  function makeIcon(key) {
+    var ic = mk('div', 'fn-icon');
+    if (FOLDERS[key]) {
+      var grid = mk('div', 'fn-folder-grid');
+      for (var f = 0; f < FOLDERS[key].length; f++) {
+        var mini = mk('div', 'fn-mini'), mk2 = FOLDERS[key][f];
+        if (typeof ICONS[mk2] === 'string' && ICONS[mk2].indexOf('<svg') > -1) mini.style.backgroundImage = svgURL(ICONS[mk2]);
+        grid.appendChild(mini);
+      }
+      ic.appendChild(grid);
+      return ic;
+    }
+    if (key === 'calendar') {
+      ic.style.backgroundImage = 'linear-gradient(180deg,#ffffff 0%,#f3f3f5 100%)';
+      ic.style.backgroundColor = '#fff';
+      var wd = mk('div', 'fn-cal-wd'), dd = mk('div', 'fn-cal-day');
+      ic.appendChild(wd); ic.appendChild(dd);
+      calIcons.push({ wd: wd, dd: dd });
+    } else if (typeof ICONS[key] === 'string' && ICONS[key].indexOf('<svg') > -1) {
+      ic.style.backgroundImage = svgURL(ICONS[key]);
+    } else {
+      ic.classList.add('fn-noart');
+    }
+    if (key === 'clock') {
+      var NS = 'http://www.w3.org/2000/svg';
+      var sv = doc.createElementNS(NS, 'svg');
+      sv.setAttribute('viewBox', '0 0 120 120'); sv.setAttribute('class', 'fn-hands'); sv.setAttribute('aria-hidden', 'true');
+      var line = function (y1, y2, w, c) {
+        var l = doc.createElementNS(NS, 'line');
+        l.setAttribute('x1', '60'); l.setAttribute('y1', String(y1)); l.setAttribute('x2', '60'); l.setAttribute('y2', String(y2));
+        l.setAttribute('stroke', c); l.setAttribute('stroke-width', String(w)); l.setAttribute('stroke-linecap', 'round');
+        sv.appendChild(l); return l;
+      };
+      var dot = function (r, c) {
+        var d = doc.createElementNS(NS, 'circle');
+        d.setAttribute('cx', '60'); d.setAttribute('cy', '60'); d.setAttribute('r', String(r)); d.setAttribute('fill', c);
+        sv.appendChild(d);
+      };
+      var hh = line(60, 35, 5.5, '#1c1c1e'), mm = line(60, 23, 4, '#1c1c1e'), ss = line(69, 19, 1.6, '#FF9500');
+      dot(3.2, '#FF9500'); dot(1.2, '#ffffff');
+      ic.appendChild(sv);
+      clockHands.push({ h: hh, m: mm, s: ss });
+    }
+    return ic;
+  }
+  function makeApp(key, label, pos, pageIdx) {
+    var a = mk('div', 'fn-app');
+    a.setAttribute('data-key', key);
+    if (FOLDERS[key]) a.classList.add('fn-folder');
+    if (pos) a.setAttribute('data-pos', String(pos));
+    a.appendChild(makeIcon(key));
+    if (label !== null) a.appendChild(mk('div', 'fn-label', label));
+    if (NOTIF[key]) a.appendChild(mk('div', 'fn-notif', String(NOTIF[key])));
+    if (pos && (pageIdx === 0 || pageIdx === 1)) {
+      var b = mk('div', 'fn-badge', String(pos <= 9 ? pos : 0));
+      if (pos > 10) b.classList.add('fn-dimmed');
+      a.appendChild(b);
+    }
+    return a;
+  }
+  function renderHome() {
+    for (var p = 0; p < 3; p++) {
+      var pg = mk('div', 'fn-page');
+      pg.setAttribute('data-page', String(p));
+      var wd = WIDGET_DEF[p];
+      if (wd) {
+        var slot = mk('div', 'fn-widget-slot'), body = mk('div', 'fn-widget-body');
+        slot.setAttribute('data-widget', wd.type);
+        slot.appendChild(body); slot.appendChild(mk('div', 'fn-label', wd.label));
+        pg.appendChild(slot);
+        widgetSlots.push({ slot: slot, body: body, type: wd.type, mounted: false });
+      }
+      var list = PAGE_APPS[p];
+      for (var i = 0; i < list.length; i++) {
+        var a = makeApp(list[i][0], list[i][1], i + 1, p);
+        pg.appendChild(a); appEls[p].push(a);
+      }
+      pager.appendChild(pg); pageEls.push(pg);
+    }
+    for (var d = 0; d < DOCK_APPS.length; d++) {
+      var da = makeApp(DOCK_APPS[d][0], null, 0, -1);
+      da.setAttribute('data-dock', String(d + 1));
+      da.setAttribute('aria-label', DOCK_APPS[d][1]);
+      dock.appendChild(da); dockEls.push(da);
+    }
+    if (WIDGETS && typeof WIDGETS.css === 'string' && WIDGETS.css) {
+      var stl = mk('style'); stl.id = 'fn-widgets-css'; stl.textContent = WIDGETS.css;
+      doc.head.appendChild(stl);
+    }
+  }
+  function mountWidgets() {
+    for (var i = 0; i < widgetSlots.length; i++) {
+      var w = widgetSlots[i];
+      if (w.mounted) continue;
+      w.mounted = true;
+      var ok = false;
+      if (WIDGETS) { try { ok = !!WIDGETS.mount(w.body, w.type); } catch (e) { ok = false; } }
+      if (!ok) { w.body.textContent = ''; w.body.classList.add('fn-wph'); }
+    }
+  }
+
+  // ---- wallpaper ----
+  function wallCSS(id) {
+    if (id === 'custom') {
+      var c = storeGet(WKEY);
+      if (c && c.indexOf('data:image/') === 0) return { image: 'url("' + c + '")', color: '#000' };
+      id = 'default';
+    }
+    if (GRADS[id]) return GRADS[id];
+    if (WALL) return { image: svgURL(WALL.svg), color: /^#[0-9a-f]{3,8}$/i.test(WALL.average || '') ? WALL.average : '#0b0d2a' };
+    return { image: '', color: '' };
+  }
+  function applyWallpaper() {
+    var w = wallCSS(S.wall);
+    wallEl.style.backgroundImage = w.image;
+    wallEl.style.backgroundColor = w.color;
+    device.style.backgroundColor = w.color || '#0b0d2a';
+    updateWallSwatches();
+  }
+
+  /* ---- layout (runs on load/resize only; never inside touchmove) ---- */
+  var M = { w: 393, h: 852, sb: 46, m: 27, gx: 93, cw: 91, pitch: 100, widgets: true, dotsTop: 714, dockTop: 748 };
+  function colX(c) { return M.m + 30 + c * M.gx; }
+  function layout() {
+    var desktop = win.innerWidth > 600;
+    root.classList.toggle('fn-desktop', desktop);
+    if (desktop) {
+      var k = Math.min(1, (win.innerHeight - 24) / 852, (win.innerWidth - 24) / 393);
+      device.style.setProperty('--fn-k', k.toFixed(4));
+    } else {
+      device.style.removeProperty('--fn-k');
+    }
+    var w = device.offsetWidth || 393, h = device.offsetHeight || 852;
+    var sb = $('fn-statusbar').offsetHeight || 46;
+    var dockTop = dock.offsetTop || (h - 104);
+    var m = Math.round(clamp(w * 27 / 393, 16, 32));
+    var gx = (w - 2 * m - 60) / 3;
+    var cw = Math.floor(Math.min(gx - 2, 92));
+    var dotsTop = dockTop - 12 - 22;
+    var avail = dotsTop - 14;
+    var top0 = sb + 14;
+    var ww = w - 2 * m;
+    var wh = Math.round(clamp(158 * ww / 339, 130, 175));
+    var gridW = top0 + wh + 42;
+    var pitchW = Math.min(100, Math.floor((avail - 81 - gridW) / 2));
+    var showW = S.widgets && pitchW >= 92;
+    var pitch0 = clamp(Math.floor((avail - 81 - top0) / 2), 70, 100);
+    var pitch = showW ? pitchW : pitch0;
+    M = { w: w, h: h, sb: sb, m: m, gx: gx, cw: cw, pitch: pitch, widgets: showW, dotsTop: dotsTop, dockTop: dockTop };
+    root.classList.toggle('fn-nowidgets', !showW);
+
+    pager.style.width = (3 * w) + 'px';
+    var lastBottom = 0;
+    for (var p = 0; p < 3; p++) {
+      var pg = pageEls[p];
+      pg.style.left = (p * w) + 'px'; pg.style.width = w + 'px';
+      var gTop = (p < 2 && showW) ? gridW : top0;
+      var apps = appEls[p];
+      for (var i = 0; i < apps.length; i++) {
+        var col = i % 4, row = Math.floor(i / 4);
+        var a = apps[i];
+        a.style.width = cw + 'px';
+        a.style.left = (colX(col) - cw / 2) + 'px';
+        a.style.top = (gTop + row * pitch) + 'px';
+        lastBottom = Math.max(lastBottom, gTop + row * pitch + 81);
+      }
+    }
+    for (var s = 0; s < widgetSlots.length; s++) {
+      var ws = widgetSlots[s];
+      ws.slot.style.left = m + 'px'; ws.slot.style.top = top0 + 'px';
+      ws.slot.style.width = ww + 'px'; ws.slot.style.height = (wh + 22) + 'px';
+      ws.body.style.width = ww + 'px'; ws.body.style.height = wh + 'px';
+    }
+    for (var d = 0; d < dockEls.length; d++) {
+      var de = dockEls[d];
+      de.style.width = cw + 'px';
+      de.style.left = (colX(d) - 12 - cw / 2) + 'px';
+      de.style.top = Math.round((dock.offsetHeight - 60) / 2) + 'px';
+    }
+    dotsEl.style.top = dotsTop + 'px';
+    hud.style.top = ((lastBottom + 8 + 28 <= dotsTop - 6) ? (dotsTop - 6 - 28) : (dotsTop - 3)) + 'px';
+    if (showW) mountWidgets();
+    pagerSet(-st.page * w, false);
+  }
+  /* ---- live elements: status clock, battery, calendar icon, clock hands, widgets ---- */
+  var WD = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
+  var sbTime = $('fn-sb-time'), lastDayKey = '';
+  function tick() {
+    var d = new Date();
+    setText(sbTime, pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
+    var dk = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+    if (dk !== lastDayKey) {
+      lastDayKey = dk;
+      for (var i = 0; i < calIcons.length; i++) { setText(calIcons[i].wd, WD[d.getDay()]); setText(calIcons[i].dd, String(d.getDate())); }
+    }
+    var sec = d.getSeconds(), min = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + min / 60;
+    for (var j = 0; j < clockHands.length; j++) {
+      var c = clockHands[j];
+      c.h.setAttribute('transform', 'rotate(' + (hr * 30).toFixed(2) + ' 60 60)');
+      c.m.setAttribute('transform', 'rotate(' + (min * 6).toFixed(2) + ' 60 60)');
+      c.s.setAttribute('transform', 'rotate(' + (sec * 6) + ' 60 60)');
+    }
+    if (WIDGETS && typeof WIDGETS.update === 'function') { try { WIDGETS.update(d); } catch (e) { /* widget errors never break the core */ } }
+  }
+  var tickTimer = 0;
+  function scheduleTick() {
+    clearTimeout(tickTimer);
+    tick();
+    tickTimer = setTimeout(scheduleTick, 1000 - (Date.now() % 1000) + 8);
+  }
+  function setBattery(level, charging) {
+    var fill = $('fn-batt-fill');
+    if (!fill) return;
+    var lv = (typeof level === 'number' && isFinite(level)) ? clamp(level, 0, 1) : 0.8;
+    fill.setAttribute('width', Math.max(1.6, 20.1 * lv).toFixed(2));
+    fill.style.fill = charging ? '#34C759' : (lv <= 0.2 ? '#FF3B30' : '');
+  }
+  function initBattery() {
+    setBattery(0.8, false);
+    try {
+      if (typeof navigator.getBattery === 'function') {
+        navigator.getBattery().then(function (b) {
+          var upd = function () { setBattery(b.level, b.charging); };
+          upd();
+          try { b.addEventListener('levelchange', upd); b.addEventListener('chargingchange', upd); } catch (e) { /* ignore */ }
+        }, function () { setBattery(0.8, false); });
+      }
+    } catch (e) { setBattery(0.8, false); }
+  }
+
+  /* ---- settings -> UI ---- */
+  function applySysUI() {
+    var hide = S.sysui === 'hide' || (S.sysui === 'auto' && navigator.standalone === true);
+    root.classList.toggle('fn-nosys', hide);
+  }
+  var notesVisible = false;
+  function applyBarTone() {
+    root.classList.toggle('fn-sb-dark', st.secretOpen || (notesVisible && S.theme !== 'dark'));
+  }
+  function applyTheme() { notesEl.classList.toggle('fn-dark', S.theme === 'dark'); applyBarTone(); }
+  function dstr(v) { return v === null ? '-' : String(v); }
+  function updateHUD() {
+    hud.innerHTML = 'Cyfra 1: <b>' + dstr(st.d1) + '</b>&nbsp; Cyfra 2: <b>' + dstr(st.d2) + '</b>&nbsp; Liczba: <b>' + dstr(st.number) + '</b>';
+    var last = $('fn-set-last');
+    if (last) setText(last, lastCapture ? (dstr(lastCapture.d1) + ' i ' + dstr(lastCapture.d2) + ' = ' + dstr(lastCapture.number)) : 'brak');
+  }
+  function applyTraining() { root.classList.toggle('fn-training', !!S.training); updateHUD(); }
+
+  /* =====================================================================
+     3. Pager physics + digit capture (CONTRACT 5.6 / 5.7)
+     ===================================================================== */
+  var raf = win.requestAnimationFrame ? function (f) { return win.requestAnimationFrame(f); } : function (f) { return setTimeout(f, 16); };
+  var caf = win.cancelAnimationFrame ? function (id) { win.cancelAnimationFrame(id); } : function (id) { clearTimeout(id); };
+  var pagerX = 0, pagerAnim = false, pagerTimer = 0, rafId = 0, pendingX = null;
+  var G = null, lastTouch = 0;
+
+  function writeX(x) { pager.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function pagerSet(x, animate, dur) {
+    pagerX = x;
+    clearTimeout(pagerTimer);
+    if (animate) {
+      pager.style.transition = 'transform ' + dur + 'ms ' + EASE;
+      pagerAnim = true;
+      pagerTimer = setTimeout(function () { pagerAnim = false; pager.style.transition = 'none'; }, dur + 50);
+    } else {
+      pager.style.transition = 'none';
+      pagerAnim = false;
+    }
+    writeX(x);
+  }
+  function visualX() {
+    if (!pagerAnim) return pagerX;
+    var t = getComputedStyle(pager).transform || '';
+    var m = /matrix(3d)?\(([^)]+)\)/.exec(t);
+    if (!m) return pagerX;
+    var v = m[2].split(',');
+    var x = parseFloat(m[1] ? v[12] : v[4]);
+    return isFinite(x) ? x : pagerX;
+  }
+  function rb(x, d) { return (1 - 1 / (Math.abs(x) * 0.55 / d + 1)) * d * (x < 0 ? -1 : 1); }
+  function constrainX(x) {
+    var minX = -2 * M.w;
+    if (x > 0) return rb(x, M.w);
+    if (x < minX) return minX + rb(x - minX, M.w);
+    return x;
+  }
+  function flush() {
+    rafId = 0;
+    if (pendingX !== null) { pagerX = pendingX; writeX(pendingX); pendingX = null; }
+  }
+  function updateDots() {
+    var is = dotsEl.children;
+    for (var i = 0; i < is.length; i++) is[i].classList.toggle('fn-on', i === st.page);
+  }
+  function goPage(p, v) {
+    p = clamp(p, 0, 2);
+    st.page = p;
+    var tx = -p * M.w, dist = Math.abs(tx - pagerX), av = Math.abs(v || 0), dur = 500;
+    if (av > 0.5 && dist > 0) dur = clamp(Math.round(dist / av * 2.4), 300, 500);
+    if (dist < 0.5) pagerSet(tx, false); else pagerSet(tx, true, dur);
+    updateDots();
+  }
+  function candidate(x, y, r) {
+    var col = clamp(Math.floor((x - r.left) / (r.width / 4)), 0, 3);
+    var apps = appEls[st.page], row = 0, bd = Infinity;
+    for (var i = 0; i < 3; i++) {
+      var ic = apps[i * 4] && apps[i * 4].querySelector('.fn-icon');
+      if (!ic) continue;
+      var ir = ic.getBoundingClientRect();
+      var dd = Math.abs(y - (ir.top + ir.height / 2));
+      if (dd < bd) { bd = dd; row = i; }
+    }
+    var pos = row * 4 + col + 1;
+    return { pos: pos, digit: pos <= 9 ? pos : 0 };
+  }
+  function haptic() {
+    if (!S.haptics) return;
+    try { if (typeof navigator.vibrate === 'function' && navigator.vibrate(12)) return; } catch (e) { /* fall back */ }
+    try {
+      var lab = doc.createElement('label'), inp = doc.createElement('input');
+      lab.style.display = 'none';
+      inp.type = 'checkbox'; inp.setAttribute('switch', '');
+      lab.appendChild(inp); doc.body.appendChild(lab);
+      lab.click();
+      doc.body.removeChild(lab);
+    } catch (e) { /* ignore */ }
+  }
+  function velocity(g) {
+    var s = g.samples, t = now();
+    if (s.length < 2) return 0;
+    var last = s[s.length - 1];
+    if (t - last.t > 120) return 0;
+    var j = s.length - 2;
+    while (j > 0 && last.t - s[j - 1].t <= 80) j--;
+    var dt = last.t - s[j].t;
+    return dt > 0 ? (last.x - s[j].x) / dt : 0;
+  }
+  function pressOff(app) { if (app) setTimeout(function () { app.classList.remove('fn-pressed'); }, 90); }
+  function homeBlocked() { return st.screen !== 'home' || notesBusy || st.secretOpen; }
+
+  function gStart(x, y, target, id) {
+    if (homeBlocked()) return false;
+    var r = home.getBoundingClientRect();
+    var k = (r.width && M.w) ? r.width / M.w : 1;
+    var cl = target && target.closest ? target : null;
+    var startX = visualX();
+    if (rafId) { caf(rafId); rafId = 0; pendingX = null; }
+    pagerSet(startX, false);
+    var t = now();
+    G = { id: id, x0: x, y0: y, t0: t, lastX: x, lastY: y, k: k || 1, baseX: startX, page0: st.page, axis: null, maxMove: 0,
+          onDock: !!(cl && cl.closest('#fn-dock')), app: cl ? cl.closest('.fn-app') : null, samples: [{ x: x, t: t }],
+          cand: (st.page === 0 || st.page === 1) ? candidate(x, y, r) : null, hold: 0, dead: false };
+    if (G.app) G.app.classList.add('fn-pressed');
+    if (cl && cl.closest('#fn-dots')) {
+      var g = G;
+      g.hold = setTimeout(function () {
+        if (G !== g) return;
+        g.dead = true; g.hold = 0;
+        if (g.app) g.app.classList.remove('fn-pressed');
+        goPage(st.page, 0);
+        openSecret();
+      }, 1500);
+    }
+    return true;
+  }
+  function gMove(x, y) {
+    var g = G;
+    if (!g || g.dead) return;
+    var dx = x - g.x0, dy = y - g.y0;
+    var dist = Math.max(Math.abs(dx), Math.abs(dy));
+    if (dist > g.maxMove) g.maxMove = dist;
+    if (g.maxMove > 10) {
+      if (g.hold) { clearTimeout(g.hold); g.hold = 0; }
+      if (g.app) { g.app.classList.remove('fn-pressed'); g.app = null; }
+    }
+    if (!g.axis && dist >= 8) g.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    g.lastX = x; g.lastY = y;
+    if (g.axis === 'x' && !g.onDock) {
+      var t = now();
+      g.samples.push({ x: x, t: t });
+      while (g.samples.length > 3 && t - g.samples[0].t > 160) g.samples.shift();
+      pendingX = constrainX(g.baseX + dx / g.k);
+      if (!rafId) rafId = raf(flush);
+    }
+  }
+  function gEnd(x, y, cancelled) {
+    var g = G;
+    G = null;
+    if (!g) return;
+    if (g.hold) { clearTimeout(g.hold); g.hold = 0; }
+    if (rafId) { caf(rafId); flush(); }
+    if (g.dead) return;
+    pressOff(g.app);
+    var dt = now() - g.t0;
+    if (g.axis === 'x' && !g.onDock) {
+      if (!cancelled && (x !== g.lastX)) g.samples.push({ x: x, t: now() });
+      var dx = (x - g.x0) / g.k, v = velocity(g) / g.k, from = g.page0, to = from;
+      if (!cancelled) {
+        if (v <= -0.35) to = from + 1;
+        else if (v >= 0.35) to = from - 1;
+        else if (dx <= -35) to = from + 1;
+        else if (dx >= 35) to = from - 1;
+      }
+      to = clamp(to, 0, 2);
+      goPage(to, v);
+      if (to === from + 1 && g.cand && (from === 0 || from === 1)) {
+        if (from === 0) st.d1 = g.cand.digit; else st.d2 = g.cand.digit;
+        recompute();
+        lastCapture = { d1: st.d1, d2: st.d2, number: st.number };
+        haptic();
+        updateHUD();
+      } else if (to === from - 1) {
+        if (to === 0) { st.d1 = null; st.d2 = null; } else if (to === 1) { st.d2 = null; }
+        recompute();
+        updateHUD();
+      }
+      return;
+    }
+    if (Math.abs(pagerX + st.page * M.w) > 0.5) goPage(st.page, 0);
+    if (!cancelled && g.app && g.maxMove < 10 && dt < 700) onAppTap(g.app);
+  }
+  function findTouch(list, id) {
+    if (!list) return null;
+    for (var i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i];
+    return null;
+  }
+  function onAppTap(app) {
+    if (app.getAttribute('data-key') === 'notes' && app.closest('.fn-page')) openNotes(app);
+  }
+  home.addEventListener('touchstart', function (e) {
+    lastTouch = now();
+    if (G) { if (e.cancelable) e.preventDefault(); return; }
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    if (gStart(t.clientX, t.clientY, e.target, t.identifier) && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  home.addEventListener('touchmove', function (e) {
+    if (!G) return;
+    if (e.cancelable) e.preventDefault();
+    var t = findTouch(e.touches, G.id);
+    if (t) gMove(t.clientX, t.clientY);
+  }, { passive: false });
+  home.addEventListener('touchend', function (e) {
+    lastTouch = now();
+    if (!G) return;
+    var t = findTouch(e.changedTouches, G.id);
+    if (!t) return;
+    if (e.cancelable) e.preventDefault();
+    gEnd(t.clientX, t.clientY, false);
+  }, { passive: false });
+  home.addEventListener('touchcancel', function (e) {
+    lastTouch = now();
+    if (!G) return;
+    var t = findTouch(e.changedTouches, G.id);
+    if (t || !e.touches || !findTouch(e.touches, G.id)) gEnd(G.lastX, G.lastY, true);
+  }, { passive: false });
+  home.addEventListener('mousedown', function (e) {
+    if (e.button !== 0 || G || now() - lastTouch < 800) return;
+    if (gStart(e.clientX, e.clientY, e.target, 'mouse')) e.preventDefault();
+  });
+  win.addEventListener('mousemove', function (e) { if (G && G.id === 'mouse') gMove(e.clientX, e.clientY); });
+  win.addEventListener('mouseup', function (e) { if (G && G.id === 'mouse') gEnd(e.clientX, e.clientY, false); });
+  win.addEventListener('blur', function () { if (G) gEnd(G.lastX, G.lastY, true); });
+  /* =====================================================================
+     4. Notes screen (CONTRACT 5.9)
+     ===================================================================== */
+  var MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  var MONTHS_NOM = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+  var WEEKDAYS = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
+  var notesBusy = false, notesSeq = 0, navBusy = false, navSeq = 0;
+  var nlistEl = $('fn-nlist'), nlistScroll = $('fn-nlist-scroll'), nlistBody = $('fn-nlist-body'), nlistShade = $('fn-nlist-shade');
+  var noteEl = $('fn-note'), noteBody = $('fn-note-body');
+  function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+  function daysAgo(n, h, m) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, h, m, 0, 0); }
+  function hhmm(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fullDate(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ' o ' + hhmm(d); }
+  function dotDate(d) { return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear(); }
+
+  // The other notes in the list: fixed content, dates relative to today (CONTRACT_v11 2.2),
+  // so the list stays plausible on any performance day.
+  var CHECK_DEF = [['mleko', true], ['jajka', true], ['woda gazowana', true], ['kurczak', false], ['banany', false], ['kawa ziarnista', false], ['masło', false], ['chleb', false]];
+  var checkState = CHECK_DEF.map(function (c) { return c[1]; });
+  var HOURS_LINES = ['pon 14:00 - 22:00 (8h)', 'wt 16:00 - 00:00 (8h)', 'śr wolne', 'czw 14:00 - 22:00 (8h)', 'pt 18:00 - 02:00 (8h)', 'sob 18:00 - 03:00 (9h)', 'razem: 41h'];
+  var PUB_ITEMS = ['Pijalnia', 'BaniaLuka', 'Prozac 2.0', 'Four', 'Szpitalna 1'];
+  var ANIMAL_LINES = ['lew', 'tygrys', 'słoń', 'wilk', 'niedźwiedź', 'orzeł', 'rekin', 'delfin', 'lis', 'sowa', 'gepard', 'pingwin', 'krokodyl'];
+  function shoppingDate() {
+    var n = new Date(), ds = dayStart(n);
+    var base = LOAD_TIME >= ds ? LOAD_TIME : n.getTime();
+    var t = base - 185 * 60000, minT = ds + 5 * 60000;
+    if (t < minT) t = Math.min(minT, n.getTime());
+    return new Date(t);
+  }
+  function mainDate() {
+    var p = String(S.noteTime || '20:14').split(':');
+    return daysAgo(1, +p[0] || 0, +p[1] || 0);
+  }
+  function numbered(a, max) {
+    var out = [];
+    for (var i = 0; i < a.length && i < max; i++) out.push((i + 1) + '. ' + a[i]);
+    return out.join(', ');
+  }
+  function noteDefs() {
+    var main = buildList(S.items, S.force, st.number);
+    return {
+      shopping: { title: 'co kupic', date: shoppingDate(), kind: 'check', prev: CHECK_DEF.map(function (c) { return c[0]; }).join(', ') },
+      main: { title: S.title, date: mainDate(), kind: 'main', items: main, prev: numbered(main, 12) },
+      hours: { title: 'Godziny', date: daysAgo(2, 11, 20), kind: 'lines', lines: HOURS_LINES, prev: HOURS_LINES.join(', ') },
+      pubcrawl: { title: 'pubcrawl', date: daysAgo(10, 20, 5), kind: 'ol', items: PUB_ITEMS, prev: numbered(PUB_ITEMS, 99) },
+      animals: { title: '13 animals', date: daysAgo(35, 14, 50), kind: 'lines', lines: ANIMAL_LINES, prev: ANIMAL_LINES.join(', ') }
+    };
+  }
+  function monthHeader(d) {
+    var h = MONTHS_NOM[d.getMonth()];
+    return d.getFullYear() !== new Date().getFullYear() ? h + ' ' + d.getFullYear() : h;
+  }
+  function renderList() {
+    var N = noteDefs();
+    var secs = [
+      { h: 'Dzisiaj', rows: [['shopping', hhmm(N.shopping.date)]] },
+      { h: 'Ostatnie 30 dni', rows: [['main', 'Wczoraj'], ['hours', WEEKDAYS[N.hours.date.getDay()]]] }
+    ];
+    var mp = monthHeader(N.pubcrawl.date), ma = monthHeader(N.animals.date);
+    if (mp === ma) secs.push({ h: mp, rows: [['pubcrawl', dotDate(N.pubcrawl.date)], ['animals', dotDate(N.animals.date)]] });
+    else {
+      secs.push({ h: mp, rows: [['pubcrawl', dotDate(N.pubcrawl.date)]] });
+      secs.push({ h: ma, rows: [['animals', dotDate(N.animals.date)]] });
+    }
+    var frag = doc.createDocumentFragment();
+    secs.forEach(function (sec) {
+      var s = mk('div', 'fn-nsec');
+      s.appendChild(mk('div', 'fn-nsec-h', sec.h));
+      var card = mk('div', 'fn-ncard');
+      sec.rows.forEach(function (r) {
+        var id = r[0], nd = N[id];
+        var row = mk('div', 'fn-nrow');
+        row.setAttribute('data-note', id);
+        row.appendChild(mk('div', 'fn-nrow-title', nd.title || 'Nowa notatka'));
+        var sub = mk('div', 'fn-nrow-sub');
+        sub.appendChild(mk('span', 'fn-nrow-date', r[1]));
+        sub.appendChild(mk('span', 'fn-nrow-prev', nd.prev));
+        row.appendChild(sub);
+        bindPress(row, { onTap: function () { pushNote(id); } });
+        card.appendChild(row);
+      });
+      s.appendChild(card);
+      frag.appendChild(s);
+    });
+    nlistBody.textContent = '';
+    nlistBody.appendChild(frag);
+  }
+  var CHECK_SVG = '<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2.4 6.9 5.2 9.6 10.7 3.4" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function renderNote(id) {
+    var defs = noteDefs(), nd = defs[id] || defs.main;
+    setText($('fn-notes-date'), fullDate(nd.date));
+    setText($('fn-notes-title'), nd.title);
+    var frag = doc.createDocumentFragment(), i, li;
+    if (nd.kind === 'main' || nd.kind === 'ol') {
+      var ol = mk('ol', nd.kind === 'main' ? null : 'fn-olist');
+      if (nd.kind === 'main') ol.id = 'fn-notes-list';
+      for (i = 0; i < nd.items.length; i++) {
+        li = mk('li', 'fn-row');
+        li.appendChild(mk('span', 'fn-num', (i + 1) + '.'));
+        li.appendChild(mk('span', 'fn-txt', nd.items[i]));
+        ol.appendChild(li);
+      }
+      frag.appendChild(ol);
+    } else if (nd.kind === 'check') {
+      var ul = mk('ul', 'fn-check');
+      CHECK_DEF.forEach(function (c, k) {
+        var item = mk('li', 'fn-check-item');
+        if (checkState[k]) item.classList.add('is-checked');
+        var circ = mk('span', 'fn-check-circle');
+        circ.innerHTML = CHECK_SVG;
+        item.appendChild(circ);
+        item.appendChild(mk('span', 'fn-check-txt', c[0]));
+        bindPress(item, { onTap: function () { checkState[k] = !checkState[k]; item.classList.toggle('is-checked', checkState[k]); } });
+        ul.appendChild(item);
+      });
+      frag.appendChild(ul);
+    } else {
+      for (i = 0; i < nd.lines.length; i++) frag.appendChild(mk('div', 'fn-line', nd.lines[i]));
+    }
+    noteBody.textContent = '';
+    noteBody.appendChild(frag);
+  }
+  // Scrolled content -> translucent nav bar, per view.
+  function watchScroll(scroller, view, threshold) {
+    var on = false;
+    scroller.addEventListener('scroll', function () {
+      var v = scroller.scrollTop > threshold;
+      if (v !== on) { on = v; view.classList.toggle('fn-scrolled', v); }
+    }, { passive: true });
+    return function () { on = false; view.classList.remove('fn-scrolled'); };
+  }
+  var resetNoteScroll = watchScroll(notesScroll, noteEl, 2);
+  var resetListScroll = watchScroll(nlistScroll, nlistEl, 40);
+  function setView(v, id) {
+    st.nview = v || null;
+    st.note = v === 'note' ? id : null;
+    if (v) root.setAttribute('data-nview', v); else root.removeAttribute('data-nview');
+    if (v === 'note') root.setAttribute('data-note', id); else root.removeAttribute('data-note');
+  }
+  function resetViews() {
+    navSeq++; navBusy = false;
+    noteEl.classList.remove('fn-on');
+    noteEl.style.transition = 'none'; noteEl.style.transform = '';
+    nlistEl.style.transition = 'none'; nlistEl.style.transform = '';
+    nlistShade.style.transition = 'none'; nlistShade.style.opacity = '0';
+  }
+  // iOS-style push / pop between the list and a note.
+  function pushNote(id) {
+    if (navBusy || notesBusy || st.secretOpen || st.screen !== 'notes' || st.nview !== 'list') return;
+    navBusy = true;
+    var seq = ++navSeq, D = 420;
+    renderNote(id);
+    notesScroll.scrollTop = 0; resetNoteScroll();
+    noteEl.style.transition = 'none'; noteEl.style.transform = 'translate3d(100%,0,0)';
+    noteEl.classList.add('fn-on');
+    void noteEl.offsetWidth;
+    noteEl.style.transition = 'transform ' + D + 'ms ' + EASE;
+    noteEl.style.transform = 'translate3d(0,0,0)';
+    nlistEl.style.transition = 'transform ' + D + 'ms ' + EASE;
+    nlistEl.style.transform = 'translate3d(-30%,0,0)';
+    nlistShade.style.transition = 'opacity ' + D + 'ms ' + EASE;
+    nlistShade.style.opacity = S.theme === 'dark' ? '0.3' : '0.08';
+    setTimeout(function () {
+      if (seq !== navSeq) return;
+      navBusy = false;
+      setView('note', id);
+    }, D + 30);
+  }
+  function popNote() {
+    if (navBusy || notesBusy || st.secretOpen || st.screen !== 'notes' || st.nview !== 'note') return;
+    navBusy = true;
+    var seq = ++navSeq, D = 380;
+    renderList();
+    noteEl.style.transition = 'transform ' + D + 'ms ' + EASE;
+    noteEl.style.transform = 'translate3d(100%,0,0)';
+    nlistEl.style.transition = 'transform ' + D + 'ms ' + EASE;
+    nlistEl.style.transform = 'translate3d(0,0,0)';
+    nlistShade.style.transition = 'opacity ' + D + 'ms ' + EASE;
+    nlistShade.style.opacity = '0';
+    setTimeout(function () {
+      if (seq !== navSeq) return;
+      noteEl.classList.remove('fn-on');
+      noteEl.style.transition = 'none';
+      navBusy = false;
+      setView('list');
+    }, D + 30);
+  }
+
+  function setScreen(s) { st.screen = s; root.setAttribute('data-screen', s); }
+  function openNotes(app) {
+    if (notesBusy || st.screen !== 'home' || st.secretOpen) return;
+    notesBusy = true;
+    var seq = ++notesSeq;
+    resetViews();
+    renderList();
+    nlistScroll.scrollTop = 0; resetListScroll();
+    var ic = app.querySelector('.fn-icon') || app;
+    var dr = device.getBoundingClientRect(), ir = ic.getBoundingClientRect();
+    var k = (dr.width && M.w) ? dr.width / M.w : 1;
+    var x = (ir.left - dr.left) / k, y = (ir.top - dr.top) / k, w = ir.width / k, h = ir.height / k;
+    var sx = Math.max(w / M.w, 0.01), sy = Math.max(h / M.h, 0.01), rad = w * 0.225;
+    var D = 520;
+    notesArt.style.transition = 'none';
+    notesArt.style.backgroundImage = ic.style.backgroundImage || '';
+    notesArt.style.opacity = '1';
+    notesEl.style.transition = 'none';
+    notesEl.style.transformOrigin = '0 0';
+    notesEl.style.opacity = '1';
+    notesEl.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + sx.toFixed(5) + ',' + sy.toFixed(5) + ')';
+    notesEl.style.borderRadius = (rad / sx).toFixed(2) + 'px / ' + (rad / sy).toFixed(2) + 'px';
+    notesEl.classList.add('fn-shown');
+    notesEl.setAttribute('aria-hidden', 'false');
+    homeLayer.style.transition = 'none';
+    dimEl.style.transition = 'none';
+    void notesEl.offsetWidth;
+    notesVisible = true;
+    applyBarTone();
+    notesEl.style.transition = 'transform ' + D + 'ms ' + EASE + ',border-radius ' + D + 'ms ' + EASE;
+    notesEl.style.transform = 'translate3d(0,0,0) scale(1,1)';
+    notesEl.style.borderRadius = '0px / 0px';
+    notesArt.style.transition = 'opacity ' + Math.round(D * 0.35) + 'ms linear';
+    notesArt.style.opacity = '0';
+    homeLayer.style.transition = 'transform ' + D + 'ms ' + EASE;
+    homeLayer.style.transform = 'scale(1.06)';
+    dimEl.style.transition = 'opacity ' + D + 'ms ' + EASE;
+    dimEl.style.opacity = '0.32';
+    setTimeout(function () {
+      if (seq !== notesSeq) return;
+      notesEl.style.transition = 'none';
+      notesEl.style.transform = 'none';
+      notesEl.style.borderRadius = '';
+      notesBusy = false;
+      setScreen('notes');
+      setView('list');
+    }, D + 30);
+  }
+  function closeNotes() {
+    if (notesBusy || navBusy || st.screen !== 'notes' || st.secretOpen) return;
+    notesBusy = true;
+    var seq = ++notesSeq;
+    st.d1 = null; st.d2 = null; recompute(); updateHUD();
+    st.page = 0; pagerSet(0, false); updateDots();
+    var D = 420;
+    notesEl.style.transition = 'none';
+    notesEl.style.transformOrigin = '50% 50%';
+    void notesEl.offsetWidth;
+    notesEl.style.transition = 'transform ' + D + 'ms ' + EASE + ',opacity ' + Math.round(D * 0.8) + 'ms ' + EASE;
+    notesEl.style.transform = 'scale(0.9)';
+    notesEl.style.opacity = '0';
+    homeLayer.style.transition = 'transform ' + D + 'ms ' + EASE;
+    homeLayer.style.transform = 'scale(1)';
+    dimEl.style.transition = 'opacity ' + D + 'ms ' + EASE;
+    dimEl.style.opacity = '0';
+    notesVisible = false;
+    applyBarTone();
+    setTimeout(function () {
+      if (seq !== notesSeq) return;
+      hideNotesNow();
+      notesBusy = false;
+      setScreen('home');
+    }, D + 30);
+  }
+  function hideNotesNow() {
+    notesEl.classList.remove('fn-shown');
+    notesEl.setAttribute('aria-hidden', 'true');
+    notesEl.style.transition = 'none'; notesEl.style.transform = 'none'; notesEl.style.opacity = ''; notesEl.style.borderRadius = '';
+    homeLayer.style.transition = 'none'; homeLayer.style.transform = '';
+    dimEl.style.transition = 'none'; dimEl.style.opacity = '0';
+    notesVisible = false;
+    resetViews();
+    setView(null);
+  }
+
+  /* ---- generic press handling for buttons: highlight, tap, long press ---- */
+  function bindPress(el, opts) {
+    var s = null;
+    function start(x, y) {
+      if (s) return;
+      var cur = s = { x: x, y: y, fired: false, off: false, timer: 0 };
+      el.classList.add('fn-hl');
+      if (opts.hold) {
+        cur.timer = setTimeout(function () {
+          if (s !== cur || cur.off) return;
+          cur.fired = true;
+          el.classList.remove('fn-hl');
+          opts.onHold();
+        }, opts.hold);
+      }
+    }
+    function move(x, y) {
+      if (s && !s.off && (Math.abs(x - s.x) > 10 || Math.abs(y - s.y) > 10)) {
+        s.off = true; clearTimeout(s.timer); el.classList.remove('fn-hl');
+      }
+    }
+    function end(ok) {
+      if (!s) return;
+      var cur = s; s = null;
+      clearTimeout(cur.timer);
+      el.classList.remove('fn-hl');
+      if (ok && !cur.fired && !cur.off && opts.onTap) opts.onTap();
+    }
+    el.addEventListener('touchstart', function (e) {
+      lastTouch = now();
+      var t = e.changedTouches && e.changedTouches[0];
+      if (t) start(t.clientX, t.clientY);
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) { var t = e.touches && e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
+    el.addEventListener('touchend', function (e) { lastTouch = now(); if (e.cancelable) e.preventDefault(); end(true); }, { passive: false });
+    el.addEventListener('touchcancel', function () { end(false); }, { passive: true });
+    el.addEventListener('mousedown', function (e) { if (e.button === 0 && now() - lastTouch > 800) start(e.clientX, e.clientY); });
+    el.addEventListener('mousemove', function (e) { move(e.clientX, e.clientY); });
+    el.addEventListener('mouseup', function () { if (now() - lastTouch > 800) end(true); });
+    el.addEventListener('mouseleave', function () { end(false); });
+    el.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && opts.onTap) { e.preventDefault(); opts.onTap(); } });
+  }
+  bindPress($('fn-nlist-back'), { onTap: closeNotes });
+  bindPress($('fn-note-back'), { onTap: popNote });
+  bindPress($('fn-notes-done'), { hold: 1200, onHold: function () { openSecret(); } });
+  var navBtns = notesEl.querySelectorAll('.fn-navbtn, button.fn-tb');
+  for (var nb = 0; nb < navBtns.length; nb++) bindPress(navBtns[nb], {});
+
+  /* ---- triple tap on the status-bar time area ---- */
+  var hot = $('fn-sb-hot'), hotTaps = [], hotStart = null;
+  function hotTap() {
+    if (st.secretOpen || notesBusy) { hotTaps = []; return; }
+    var t = now();
+    if (hotTaps.length && t - hotTaps[hotTaps.length - 1] > 400) hotTaps = [];
+    hotTaps.push(t);
+    if (hotTaps.length >= 3) { hotTaps = []; openSecret(); }
+  }
+  hot.addEventListener('touchstart', function (e) {
+    lastTouch = now();
+    var t = e.changedTouches && e.changedTouches[0];
+    hotStart = t ? { x: t.clientX, y: t.clientY } : null;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  hot.addEventListener('touchend', function (e) {
+    lastTouch = now();
+    var t = e.changedTouches && e.changedTouches[0];
+    if (e.cancelable) e.preventDefault();
+    if (hotStart && t && Math.abs(t.clientX - hotStart.x) <= 10 && Math.abs(t.clientY - hotStart.y) <= 10) hotTap();
+    hotStart = null;
+  }, { passive: false });
+  hot.addEventListener('mousedown', function (e) { if (e.button === 0 && now() - lastTouch > 800) { e.preventDefault(); hotTap(); } });
+  /* =====================================================================
+     5. Secret menu (CONTRACT 5.11)
+     ===================================================================== */
+  var F = {
+    force: $('fn-set-force'), title: $('fn-set-title'), list: $('fn-set-list'), count: $('fn-set-count'), hint: $('fn-set-count-hint'),
+    wall: $('fn-set-wall'), wallReset: $('fn-set-wall-reset'), wallInfo: $('fn-set-wall-info'), training: $('fn-set-training'),
+    widgets: $('fn-set-widgets'), sysui: $('fn-set-sysui'), haptics: $('fn-set-haptics'), theme: $('fn-set-theme'), time: $('fn-set-time'),
+    fs: $('fn-set-fullscreen'), fsInfo: $('fn-set-fs-info'), close: $('fn-secret-close')
+  };
+  var saveTimer = 0, secretScrolled = false;
+  function plural(n) {
+    if (n === 1) return 'pozycja';
+    var d = n % 10, h = n % 100;
+    return (d >= 2 && d <= 4 && (h < 12 || h > 14)) ? 'pozycje' : 'pozycji';
+  }
+  function listLines() { return cleanItems(String(F.list.value || '').split(/\r?\n/)); }
+  function updateCount() {
+    var n = listLines().length;
+    setText(F.count, n + ' ' + plural(n));
+    F.count.classList.toggle('fn-warn', n !== 100);
+    setText(F.hint, n === 100 ? '' : (n < 100 ? '- brakujące miejsca wypełnią powtórzenia' : '- użyte zostanie pierwszych 100'));
+  }
+  var WALL_NAMES = { 'default': 'Fale (domyślna)', navy: 'Ciemny granat', oled: 'Czerń OLED', aurora: 'Zorza', sunset: 'Zachód słońca' };
+  function wallInfoText() {
+    if (S.wall === 'custom' && hasCustomWall()) return 'Własna tapeta zapisana (' + Math.round(String(storeGet(WKEY) || '').length / 1024) + ' KB).';
+    return 'Tapeta: ' + (WALL_NAMES[S.wall] || WALL_NAMES['default']) + '.';
+  }
+  var wallBtns = secretEl.querySelectorAll('button[data-wall]');
+  function updateWallSwatches() {
+    if (!wallBtns) return;
+    var cur = (S.wall === 'custom' && !hasCustomWall()) ? 'default' : S.wall;
+    for (var i = 0; i < wallBtns.length; i++) wallBtns[i].classList.toggle('is-active', wallBtns[i].getAttribute('data-wall') === cur);
+  }
+  function fillSecret() {
+    F.force.value = S.force;
+    F.title.value = S.title;
+    F.list.value = S.items.join('\n');
+    F.training.checked = !!S.training;
+    F.widgets.checked = !!S.widgets;
+    F.sysui.value = S.sysui;
+    F.haptics.checked = !!S.haptics;
+    F.theme.value = S.theme;
+    F.time.value = S.noteTime;
+    updateCount();
+    setText(F.wallInfo, wallInfoText());
+    updateWallSwatches();
+    updateHUD();
+  }
+  function readSecret() {
+    S.force = String(F.force.value || '').trim();
+    S.title = String(F.title.value || '').trim();
+    S.items = listLines();
+    S.training = !!F.training.checked;
+    S.widgets = !!F.widgets.checked;
+    S.sysui = (F.sysui.value === 'show' || F.sysui.value === 'hide') ? F.sysui.value : 'auto';
+    S.haptics = !!F.haptics.checked;
+    S.theme = F.theme.value === 'dark' ? 'dark' : 'light';
+    var tv = normTime(F.time.value);
+    if (tv) S.noteTime = tv;
+  }
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveTimer = 0; readSecret(); saveSettings(); }, 250);
+  }
+  function applyAll() { applyTraining(); applySysUI(); applyTheme(); layout(); }
+  function openSecret() {
+    if (st.secretOpen || notesBusy || navBusy) return;
+    if (G) { var g = G; G = null; if (g.hold) clearTimeout(g.hold); if (g.app) g.app.classList.remove('fn-pressed'); goPage(st.page, 0); }
+    fillSecret();
+    st.secretOpen = true;
+    root.setAttribute('data-secret', 'open');
+    secretEl.setAttribute('aria-hidden', 'false');
+    secretScroll.scrollTop = 0;
+    setSecretScrolled(false);
+    applyBarTone();
+  }
+  function closeSecret() {
+    if (!st.secretOpen) return;
+    clearTimeout(saveTimer); saveTimer = 0;
+    readSecret();
+    saveSettings();
+    try { if (doc.activeElement && doc.activeElement !== doc.body && doc.activeElement.blur) doc.activeElement.blur(); } catch (e) { /* ignore */ }
+    st.secretOpen = false;
+    root.removeAttribute('data-secret');
+    secretEl.setAttribute('aria-hidden', 'true');
+    setTimeout(unshiftAll, 0);
+    applyAll();
+    if (st.screen === 'notes') {
+      renderList();
+      if (st.nview === 'note' && st.note) { renderNote(st.note); notesScroll.scrollTop = 0; resetNoteScroll(); }
+    }
+    applyBarTone();
+  }
+  function setSecretScrolled(v) {
+    if (v === secretScrolled) return;
+    secretScrolled = v;
+    secretEl.classList.toggle('fn-scrolled', v);
+  }
+  secretScroll.addEventListener('scroll', function () { setSecretScrolled(secretScroll.scrollTop > 34); }, { passive: true });
+  F.close.addEventListener('click', closeSecret);
+  [F.force, F.title, F.list, F.time].forEach(function (inp) {
+    inp.addEventListener('input', function () { if (inp === F.list) updateCount(); scheduleSave(); });
+    inp.addEventListener('change', scheduleSave);
+  });
+  [F.training, F.widgets, F.sysui, F.haptics, F.theme].forEach(function (inp) {
+    inp.addEventListener('change', function () { readSecret(); saveSettings(); applyTraining(); applySysUI(); applyTheme(); });
+  });
+  var presetBtns = secretEl.querySelectorAll('button[data-preset]');
+  for (var pb = 0; pb < presetBtns.length; pb++) {
+    (function (btn) {
+      var id = btn.getAttribute('data-preset'), p = presetById(id);
+      var nameEl = btn.querySelector('.fn-ct'), act = btn.querySelector('.fn-act');
+      setText(nameEl, (p && typeof p.name === 'string' && p.name) ? p.name : PRESET_NAMES[id]);
+      if (!p) { btn.disabled = true; setText(act, 'Brak'); return; }
+      var t = 0;
+      btn.addEventListener('click', function () {
+        F.list.value = cleanItems(p.items).join('\n');
+        var cur = String(F.title.value || '').trim(), isPresetTitle = false;
+        for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].title === cur) isPresetTitle = true;
+        if (!cur || isPresetTitle) F.title.value = typeof p.title === 'string' ? p.title : cur;
+        if (!String(F.force.value || '').trim()) F.force.value = typeof p.force === 'string' ? p.force : '';
+        S.presetId = p.id;
+        updateCount();
+        readSecret();
+        clearTimeout(saveTimer); saveTimer = 0;
+        saveSettings();
+        btn.classList.add('fn-done'); setText(act, 'Wczytano');
+        clearTimeout(t);
+        t = setTimeout(function () { btn.classList.remove('fn-done'); setText(act, 'Wczytaj'); }, 1500);
+      });
+    })(presetBtns[pb]);
+  }
+
+  // ---- built-in wallpapers: one tap applies and saves ----
+  for (var wb = 0; wb < wallBtns.length; wb++) {
+    (function (btn) {
+      var id = btn.getAttribute('data-wall'), prev = btn.querySelector('i'), w = wallCSS(id);
+      if (prev) { prev.style.backgroundImage = w.image; prev.style.backgroundColor = w.color || '#0b0d2a'; }
+      btn.addEventListener('click', function () {
+        S.wall = id;
+        saveSettings();
+        applyWallpaper();
+        setText(F.wallInfo, wallInfoText());
+      });
+    })(wallBtns[wb]);
+  }
+
+  // ---- wallpaper upload: decode, downscale, JPEG, store (retry smaller on quota) ----
+  F.wall.addEventListener('change', function () {
+    var input = F.wall, file = input.files && input.files[0];
+    if (!file) return;
+    setText(F.wallInfo, 'Przetwarzanie zdjęcia...');
+    var url = '';
+    try { url = URL.createObjectURL(file); } catch (e) { setText(F.wallInfo, 'Nie udało się wczytać tego zdjęcia.'); return; }
+    var img = new Image();
+    var finish = function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } try { input.value = ''; } catch (e) { /* ignore */ } };
+    img.onload = function () {
+      try {
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        if (!iw || !ih) throw new Error('empty');
+        var dpr = Math.min(win.devicePixelRatio || 1, 3);
+        var sc = (win.screen && Math.max(win.screen.width || 0, win.screen.height || 0)) || 932;
+        var limit = Math.min(2560, sc * dpr);
+        var base = Math.min(1, limit / Math.max(iw, ih));
+        var steps = [[1, 0.85], [1, 0.72], [0.85, 0.66], [0.72, 0.6], [0.6, 0.55], [0.48, 0.5], [0.36, 0.45]];
+        var saved = null;
+        for (var i = 0; i < steps.length && !saved; i++) {
+          var cw = Math.max(1, Math.round(iw * base * steps[i][0])), ch = Math.max(1, Math.round(ih * base * steps[i][0]));
+          var cv = doc.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d');
+          cx.fillStyle = '#000'; cx.fillRect(0, 0, cw, ch);
+          try { cx.imageSmoothingQuality = 'high'; } catch (e) { /* ignore */ }
+          cx.drawImage(img, 0, 0, cw, ch);
+          var data = cv.toDataURL('image/jpeg', steps[i][1]);
+          if (data.indexOf('data:image/jpeg') !== 0) break;
+          var err = storeSet(WKEY, data);
+          if (err && i === 0) { storeDel(WKEY); err = storeSet(WKEY, data); }
+          if (!err) saved = { w: cw, h: ch, kb: Math.round(data.length / 1024) };
+        }
+        if (saved) {
+          S.wall = 'custom';
+          saveSettings();
+          applyWallpaper();
+          setText(F.wallInfo, 'Własna tapeta zapisana: ' + saved.w + ' x ' + saved.h + ' px, ' + saved.kb + ' KB.');
+        } else {
+          setText(F.wallInfo, 'Nie udało się zapisać zdjęcia - brak miejsca w pamięci przeglądarki.');
+        }
+      } catch (e) {
+        setText(F.wallInfo, 'Nie udało się wczytać tego zdjęcia.');
+      }
+      finish();
+    };
+    img.onerror = function () { setText(F.wallInfo, 'Nie udało się wczytać tego zdjęcia.'); finish(); };
+    img.src = url;
+  });
+  F.wallReset.addEventListener('click', function () {
+    storeDel(WKEY);
+    S.wall = 'default';
+    saveSettings();
+    applyWallpaper();
+    setText(F.wallInfo, 'Przywrócono domyślną tapetę.');
+  });
+  var FS_HELP = 'Ta przeglądarka nie pozwala włączyć pełnego ekranu ze strony. Dodaj stronę do ekranu początkowego (Udostępnij, potem Do ekranu początkowego) i uruchamiaj ją z ikony Pulpit - wtedy działa na pełnym ekranie.';
+  F.fs.addEventListener('click', function () {
+    var el = doc.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    var enabled = doc.fullscreenEnabled || doc.webkitFullscreenEnabled;
+    if (!req || !enabled) { setText(F.fsInfo, FS_HELP); return; }
+    try {
+      var r = req.call(el, { navigationUI: 'hide' });
+      if (r && typeof r.then === 'function') r.then(function () { setText(F.fsInfo, 'Pełny ekran włączony.'); }, function () { setText(F.fsInfo, FS_HELP); });
+      else setText(F.fsInfo, 'Pełny ekran włączony.');
+    } catch (e) { setText(F.fsInfo, FS_HELP); }
+  });
+
+  /* =====================================================================
+     6. Global guards, PWA, test hooks, start
+     ===================================================================== */
+  function editable(t) {
+    if (t && t.nodeType === 3) t = t.parentNode;
+    return !!(t && t.closest && t.closest('#fn-secret input, #fn-secret textarea, #fn-secret select'));
+  }
+  doc.addEventListener('contextmenu', function (e) { if (!editable(e.target)) e.preventDefault(); });
+  doc.addEventListener('selectstart', function (e) { if (!editable(e.target)) e.preventDefault(); });
+  doc.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  // Fixed containers must never stay scrolled (iOS can leave the page shifted after the keyboard closes).
+  function unshift(el) { if (el && (el.scrollTop || el.scrollLeft)) { el.scrollTop = 0; el.scrollLeft = 0; } }
+  function unshiftAll() {
+    if (editable(doc.activeElement)) return;
+    try { if (win.scrollX || win.scrollY) win.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    [doc.documentElement, doc.body, device, homeLayer, home, notesEl, nlistEl, noteEl].forEach(unshift);
+  }
+  [device, homeLayer, home, notesEl, nlistEl, noteEl].forEach(function (el) {
+    el.addEventListener('scroll', function () { if (!editable(doc.activeElement)) unshift(el); }, { passive: true });
+  });
+  win.addEventListener('scroll', unshiftAll, { passive: true });
+  doc.addEventListener('focusout', function () { setTimeout(unshiftAll, 60); });
+  doc.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+  doc.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+
+  function setupPWA() {
+    var href = String(location.href).split('#')[0];
+    var scope = href.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+    var manifest = { name: 'Pulpit', short_name: 'Pulpit', start_url: href, scope: scope, display: 'fullscreen', orientation: 'portrait',
+      background_color: '#000000', theme_color: '#000000', icons: [] };
+    var link = $('fn-manifest');
+    var write = function () { try { link.setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest))); } catch (e) { /* ignore */ } };
+    write();
+    var svg = ICONS.appIcon;
+    if (typeof svg === 'string' && svg.indexOf('<svg') > -1) {
+      try {
+        if (!/^<svg[^>]*\swidth=/.test(svg)) svg = svg.replace('<svg', '<svg width="512" height="512"');
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var out = {};
+            [180, 192, 512].forEach(function (s) {
+              var c = doc.createElement('canvas');
+              c.width = s; c.height = s;
+              var x = c.getContext('2d');
+              x.drawImage(img, 0, 0, s, s);
+              out[s] = c.toDataURL('image/png');
+            });
+            if (out[512].indexOf('data:image/png') !== 0) return;
+            manifest.icons = [{ src: out[192], sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: out[512], sizes: '512x512', type: 'image/png', purpose: 'any' },
+              { src: out[512], sizes: '512x512', type: 'image/png', purpose: 'maskable' }];
+            write();
+            $('fn-touch-icon').setAttribute('href', out[180]);
+          } catch (e) { /* canvas unavailable or tainted: keep the manifest without icons */ }
+        };
+        img.onerror = function () { /* ignore */ };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      } catch (e) { /* ignore */ }
+    }
+    if (/^https?:$/.test(location.protocol) && navigator.serviceWorker && typeof navigator.serviceWorker.register === 'function') {
+      try { navigator.serviceWorker.register('./sw.js').then(null, function () { /* optional */ }); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function reset() {
+    if (G) { if (G.hold) clearTimeout(G.hold); if (G.app) G.app.classList.remove('fn-pressed'); G = null; }
+    notesSeq++;
+    notesBusy = false;
+    st.d1 = null; st.d2 = null; recompute();
+    if (st.secretOpen) {
+      clearTimeout(saveTimer); saveTimer = 0;
+      st.secretOpen = false;
+      root.removeAttribute('data-secret');
+      secretEl.setAttribute('aria-hidden', 'true');
+    }
+    hideNotesNow();
+    setScreen('home');
+    st.page = 0; pagerSet(0, false); updateDots();
+    hotTaps = [];
+    applyBarTone();
+    updateHUD();
+    return snapshot();
+  }
+  function snapshot() { return { page: st.page, d1: st.d1, d2: st.d2, number: st.number, screen: st.screen, secretOpen: st.secretOpen, nview: st.nview, note: st.note }; }
+  win.FN = {
+    version: VERSION,
+    state: snapshot,
+    settings: function () { return JSON.parse(JSON.stringify(S)); },
+    buildList: function (items, force, n) { return buildList(items, force, n); },
+    reset: reset
+  };
+
+  var resizeRaf = 0;
+  function onResize() {
+    if (resizeRaf) return;
+    resizeRaf = raf(function () { resizeRaf = 0; if (!G) layout(); });
+  }
+  function start() {
+    renderHome();
+    applyWallpaper();
+    applySysUI();
+    applyTheme();
+    applyTraining();
+    layout();
+    updateDots();
+    scheduleTick();
+    initBattery();
+    setupPWA();
+    win.addEventListener('resize', onResize);
+    win.addEventListener('orientationchange', function () { setTimeout(layout, 250); });
+    doc.addEventListener('visibilitychange', function () { if (!doc.hidden) scheduleTick(); });
+    win.addEventListener('pageshow', function () { scheduleTick(); });
+    setScreen('home');
+  }
+  start();
+})();
+</script>
+</body>
+</html>

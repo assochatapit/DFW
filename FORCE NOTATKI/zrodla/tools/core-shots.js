@@ -1,0 +1,34 @@
+// Screens for visual review. Usage: node core-shots.js [scale] [device]
+'use strict';
+const H = require('./harness');
+const path = require('path');
+const FN = path.resolve(__dirname, '..');
+const URL = H.fileUrl(path.join(FN, 'dist-core/index.html'));
+const OUT = path.join(FN, 'tmp/core');
+const scale = parseFloat(process.argv[2] || '0.34');
+const device = process.argv[3] || 'iphone15';
+(async () => {
+  const s = await H.launch({ url: URL, clearStorage: true, device });
+  const vw = s.device.width, vh = s.device.height;
+  const shot = async n => H.shot(s.page, path.join(OUT, device + '-' + n + '.png'), { clip: { x: 0, y: 0, width: vw, height: vh, scale } });
+  await H.sleep(500);
+  await shot('p1');
+  await H.swipe(s.cdp, 300, 500, 100, 500, { steps: 10, durationMs: 180 }); await H.sleep(650); await shot('p2');
+  await H.swipe(s.cdp, 300, 500, 100, 500, { steps: 10, durationMs: 180 }); await H.sleep(650); await shot('p3');
+  const c = await H.center(s.page, '.fn-page[data-page="2"] .fn-app[data-key="notes"] .fn-icon');
+  await H.tap(s.cdp, c.x, c.y, 40); await H.sleep(140); await shot('open140');
+  await H.sleep(700); await shot('notes');
+  await s.page.evaluate(() => { document.getElementById('fn-notes-scroll').scrollTop = 600; }); await H.sleep(400); await shot('notes-scrolled');
+  await s.page.evaluate(() => { document.getElementById('fn-notes-scroll').scrollTop = 0; });
+  const d = await H.center(s.page, '#fn-notes-done'); await H.longPress(s.cdp, d.x, d.y, 1300); await H.sleep(700); await shot('secret');
+  await s.page.evaluate(() => { document.getElementById('fn-secret-scroll').scrollTop = 900; }); await H.sleep(300); await shot('secret2');
+  await s.page.evaluate(() => { document.getElementById('fn-secret-scroll').scrollTop = 99999; }); await H.sleep(300); await shot('secret3');
+  await s.page.evaluate(() => { document.getElementById('fn-set-training').click(); document.getElementById('fn-set-theme').value = 'dark'; document.getElementById('fn-set-theme').dispatchEvent(new Event('change')); document.getElementById('fn-secret-close').click(); });
+  await H.sleep(600); await shot('notes-dark');
+  const b = await H.center(s.page, '#fn-notes-back'); await H.tap(s.cdp, b.x, b.y, 40); await H.sleep(700);
+  const p = await H.center(s.page, '.fn-page[data-page="0"] .fn-app[data-pos="4"] .fn-icon');
+  await H.swipe(s.cdp, p.x, p.y, p.x - 200, p.y, { steps: 10, durationMs: 180 }); await H.sleep(650);
+  await shot('training-p2');
+  console.log(JSON.stringify({ errors: s.errors }));
+  await s.browser.close();
+})().catch(e => { console.error(e); process.exit(1); });
